@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lefèvre & Associés — Cabinet d'Avocats Paris</title>
+  <meta name="description" content="Lefèvre & Associés — Cabinet d'avocats à Paris. Droit des affaires, droit pénal, droit immobilier, droit de la famille. Excellence juridique depuis 1998."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,900;1,400;1,500;1,700&family=DM+Sans:wght@200;300;400;500;600&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* ── TOKENS ─────────────────────────────────── */
+    :root {
+      --black:   #0A0A0E;
+      --dark:    #111116;
+      --dark2:   #18181F;
+      --red:     #B91414;
+      --red-l:   #D42020;
+      --red-dim: #7A0E0E;
+      --stone:   #C8B89A;
+      --cream:   #F8F5F0;
+      --warm:    #F0EBE3;
+      --white:   #FFFFFF;
+      --ink:     #1C1C24;
+      --mid:     #5C5C70;
+      --soft:    #9898AA;
+      --ease:    cubic-bezier(.25,.46,.45,.94);
+      --eout:    cubic-bezier(.16,1,.3,1);
+    }
+
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;}
+    body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;cursor:none;}
+    img{display:block;max-width:100%;height:auto;}
+    a{text-decoration:none;color:inherit;}
+    ul{list-style:none;}
+    button{font-family:inherit;cursor:pointer;border:none;background:none;}
+
+    /* ── CURSOR ─────────────────────────────────── */
+    #c1{width:8px;height:8px;background:var(--red);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;will-change:transform;}
+    #c2{width:34px;height:34px;border:1.5px solid var(--red);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;opacity:.5;will-change:transform;transition:opacity .3s,transform .15s;}
+    .ch #c2{opacity:.9;border-color:var(--red-l);}
+
+    /* ── LOADER ─────────────────────────────────── */
+    #load{
+      position:fixed;inset:0;background:var(--black);z-index:9000;
+      display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;
+      transition:opacity .65s var(--ease),visibility .65s;
+    }
+    #load.out{opacity:0;visibility:hidden;}
+    .ld-logo{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--white);letter-spacing:.12em;text-transform:uppercase;}
+    .ld-bar{width:0;height:2px;background:var(--red);animation:ldBar 1.7s var(--eout) .1s forwards;}
+    .ld-sub{font-size:.65rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.28);opacity:0;animation:fIn .5s ease 1.2s forwards;}
+    @keyframes ldBar{to{width:180px}}
+    @keyframes fIn{to{opacity:1}}
+
+    /* ── NAV ─────────────────────────────────────── */
+    #nav{
+      position:fixed;top:0;left:0;width:100%;z-index:800;
+      padding:28px 64px;display:flex;align-items:center;justify-content:space-between;
+      transition:padding .4s var(--ease),background .4s,box-shadow .4s;
+    }
+    #nav.s{background:rgba(10,10,14,.97);backdrop-filter:blur(20px);padding:16px 64px;box-shadow:0 2px 40px rgba(0,0,0,.5);}
+
+    .n-logo{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;letter-spacing:.04em;color:var(--white);}
+    .n-logo em{font-style:normal;color:var(--red);}
+
+    .n-links{display:flex;gap:40px;}
+    .n-links a{font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.65);position:relative;transition:color .3s;}
+    .n-links a::after{content:'';position:absolute;bottom:-5px;left:0;width:0;height:1.5px;background:var(--red);transition:width .35s var(--ease);}
+    .n-links a:hover{color:var(--white);}
+    .n-links a:hover::after{width:100%;}
+
+    .n-cta{font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--white);background:var(--red);padding:11px 26px;transition:background .3s,transform .3s;}
+    .n-cta:hover{background:var(--red-l);transform:translateY(-1px);}
+
+    .n-burger{display:none;flex-direction:column;gap:6px;cursor:pointer;}
+    .n-burger span{display:block;width:26px;height:1.5px;background:var(--white);transition:.35s var(--ease);}
+
+    /* ── MOBILE DRAWER ───────────────────────────── */
+    #drawer{
+      position:fixed;inset:0;background:var(--black);z-index:700;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:38px;
+      opacity:0;visibility:hidden;transition:opacity .4s var(--ease),visibility .4s;
+    }
+    #drawer.o{opacity:1;visibility:visible;}
+    #drawer a{font-family:'Playfair Display',serif;font-size:2.4rem;font-style:italic;color:rgba(255,255,255,.7);transition:color .3s;}
+    #drawer a:hover{color:var(--red);}
+
+    /* ── HERO ─────────────────────────────────────── */
+    #hero{
+      min-height:100vh;
+      display:grid;grid-template-columns:1fr 1fr;
+      position:relative;overflow:hidden;
+    }
+
+    /* Left dark panel */
+    .h-left{
+      background:var(--black);
+      display:flex;flex-direction:column;justify-content:flex-end;
+      padding:120px 64px 80px;
+      position:relative;overflow:hidden;
+    }
+
+    /* Big decorative letter */
+    .h-deco{
+      position:absolute;top:-40px;left:-20px;
+      font-family:'Playfair Display',serif;
+      font-size:32vw;font-weight:900;
+      color:rgba(255,255,255,.025);
+      line-height:1;pointer-events:none;user-select:none;
+      transform:translateX(-10%);
+    }
+
+    /* Red vertical stripe */
+    .h-stripe{
+      position:absolute;top:0;right:0;
+      width:4px;height:0;
+      background:var(--red);
+      animation:stripeDown 1.2s var(--eout) .4s forwards;
+    }
+    @keyframes stripeDown{to{height:100%;}}
+
+    .h-eyebrow{
+      font-size:.65rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--red);
+      opacity:0;transform:translateX(-20px);
+      animation:slideR .7s var(--eout) .9s forwards;
+      margin-bottom:20px;
+    }
+    .h-firm{
+      font-family:'Playfair Display',serif;
+      font-size:clamp(2.6rem,5.5vw,4.8rem);
+      font-weight:900;line-height:1.0;color:var(--white);
+      text-transform:uppercase;letter-spacing:-.01em;
+    }
+    .h-firm-line{display:block;overflow:hidden;}
+    .h-firm-inner{display:block;transform:translateY(115%);animation:sUp .9s var(--eout) forwards;}
+    .h-firm-line:nth-child(1) .h-firm-inner{animation-delay:.8s;}
+    .h-firm-line:nth-child(2) .h-firm-inner{animation-delay:.95s;}
+    .h-firm em{font-style:italic;color:var(--red);}
+
+    .h-divider{width:52px;height:2px;background:var(--red);margin:30px 0;opacity:0;animation:sUp .6s var(--eout) 1.15s forwards;}
+
+    .h-tagline{
+      font-size:1rem;font-weight:300;color:rgba(255,255,255,.55);line-height:1.8;max-width:340px;
+      opacity:0;animation:slideR .7s var(--eout) 1.2s forwards;
+    }
+
+    .h-cta-row{display:flex;gap:16px;align-items:center;margin-top:44px;flex-wrap:wrap;opacity:0;animation:slideR .7s var(--eout) 1.4s forwards;}
+
+    .btn-red{
+      display:inline-block;position:relative;overflow:hidden;
+      font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+      color:var(--white);background:var(--red);padding:16px 36px;
+      transition:transform .3s,box-shadow .3s;
+    }
+    .btn-red::before{content:'';position:absolute;inset:0;background:var(--red-l);transform:translateX(-101%);transition:transform .45s var(--ease);}
+    .btn-red:hover::before{transform:translateX(0);}
+    .btn-red:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(185,20,20,.4);}
+    .btn-red span{position:relative;z-index:1;}
+
+    .btn-line{
+      display:inline-flex;align-items:center;gap:9px;
+      font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;
+      color:rgba(255,255,255,.55);
+      transition:color .3s;
+    }
+    .btn-line svg{transition:transform .3s;}
+    .btn-line:hover{color:var(--white);}
+    .btn-line:hover svg{transform:translateX(5px);}
+
+    /* H left bottom stats */
+    .h-stats{
+      display:flex;gap:36px;margin-top:64px;padding-top:36px;
+      border-top:1px solid rgba(255,255,255,.08);
+      opacity:0;animation:slideR .7s var(--eout) 1.6s forwards;
+    }
+    .hs-n{font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:700;color:var(--white);line-height:1;}
+    .hs-n em{font-style:normal;color:var(--red);}
+    .hs-l{font-size:.65rem;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-top:5px;}
+
+    /* Right cream panel */
+    .h-right{
+      background:var(--cream);
+      position:relative;overflow:hidden;
+      display:flex;flex-direction:column;justify-content:center;
+      padding:160px 64px 80px;
+    }
+
+    /* Background quote text */
+    .h-bgquote{
+      position:absolute;bottom:-20px;right:-30px;
+      font-family:'Playfair Display',serif;
+      font-size:14vw;font-weight:900;
+      color:rgba(0,0,0,.04);
+      line-height:1;pointer-events:none;user-select:none;
+      text-align:right;
+    }
+
+    /* Services preview cards */
+    .h-services{display:flex;flex-direction:column;gap:12px;max-width:380px;}
+
+    .h-svc{
+      background:var(--white);
+      border:1px solid rgba(0,0,0,.07);
+      padding:24px 28px;
+      display:flex;align-items:center;justify-content:space-between;gap:20px;
+      cursor:default;
+      transition:background .35s,border-color .35s,transform .35s var(--ease);
+      opacity:0;
+    }
+    .h-svc:nth-child(1){animation:slideL .7s var(--eout) 1.1s forwards;}
+    .h-svc:nth-child(2){animation:slideL .7s var(--eout) 1.25s forwards;}
+    .h-svc:nth-child(3){animation:slideL .7s var(--eout) 1.4s forwards;}
+    .h-svc:nth-child(4){animation:slideL .7s var(--eout) 1.55s forwards;}
+
+    .h-svc:hover{background:var(--black);border-color:var(--red);transform:translateX(-6px);}
+    .h-svc:hover .hs-title{color:var(--white);}
+    .h-svc:hover .hs-num{color:var(--red);}
+    .h-svc:hover .hs-arrow svg{stroke:var(--red);transform:translateX(4px);}
+
+    .hs-num{font-size:.62rem;font-weight:600;letter-spacing:.2em;color:var(--red);transition:color .35s;}
+    .hs-title{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:500;color:var(--ink);transition:color .35s;}
+    .hs-arrow svg{width:16px;height:16px;stroke:var(--mid);fill:none;stroke-width:1.5;transition:stroke .35s,transform .35s;}
+
+    /* Hero scroll bar */
+    .h-scroll{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;animation:fIn .8s ease 2s forwards;}
+    .h-scroll-lbl{font-size:.6rem;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:rgba(0,0,0,.3);}
+    .h-scroll-bar{width:1px;height:48px;background:linear-gradient(to bottom,var(--red),transparent);animation:sPulse 2s ease-in-out infinite;}
+    @keyframes sPulse{0%,100%{opacity:.4;}50%{opacity:1;}}
+
+    @keyframes sUp{from{transform:translateY(115%);}to{transform:translateY(0);}}
+    @keyframes slideR{from{opacity:0;transform:translateX(-24px);}to{opacity:1;transform:translateX(0);}}
+    @keyframes slideL{from{opacity:0;transform:translateX(24px);}to{opacity:1;transform:translateX(0);}}
+
+    /* ── SHARED ──────────────────────────────────── */
+    .wrap{max-width:1200px;margin:0 auto;padding:0 64px;}
+
+    .tag{display:inline-block;font-size:.65rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--red);border-left:2px solid var(--red);padding-left:12px;}
+
+    .h2{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,4.5vw,3.5rem);font-weight:700;line-height:1.1;color:var(--ink);margin-top:12px;}
+    .h2 em{font-style:italic;color:var(--red-dim);}
+    .h2.wh{color:var(--white);}
+    .h2.wh em{color:rgba(185,20,20,.8);}
+
+    .body-txt p{font-size:.97rem;font-weight:300;color:var(--mid);line-height:1.95;margin-bottom:16px;}
+
+    .red-line{width:52px;height:2px;background:var(--red);margin:20px 0 28px;}
+
+    /* Reveal */
+    .rv{opacity:0;transform:translateY(36px);transition:opacity .8s var(--ease),transform .8s var(--eout);}
+    .rv.in{opacity:1;transform:translateY(0);}
+    .rv.d1{transition-delay:.1s;}.rv.d2{transition-delay:.2s;}.rv.d3{transition-delay:.3s;}.rv.d4{transition-delay:.4s;}.rv.d5{transition-delay:.52s;}
+    .rvl{opacity:0;transform:translateX(-32px);transition:opacity .8s var(--ease),transform .8s var(--eout);}
+    .rvl.in{opacity:1;transform:translateX(0);}
+    .rvr{opacity:0;transform:translateX(32px);transition:opacity .8s var(--ease),transform .8s var(--eout);}
+    .rvr.in{opacity:1;transform:translateX(0);}
+
+    /* ── INTRO STRIP ──────────────────────────────── */
+    #strip{background:var(--red);padding:22px 0;overflow:hidden;}
+    .strip-track{display:flex;gap:60px;white-space:nowrap;animation:scroll 22s linear infinite;}
+    .strip-item{font-family:'Playfair Display',serif;font-size:1rem;font-style:italic;color:rgba(255,255,255,.75);flex-shrink:0;}
+    .strip-dot{color:rgba(255,255,255,.35);}
+    @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+    /* ── SERVICES ────────────────────────────────── */
+    #services{padding:136px 0;background:var(--cream);}
+
+    .svc-head{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:80px;}
+
+    .svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;}
+
+    .svc-card{
+      background:var(--white);
+      padding:56px 48px;
+      position:relative;overflow:hidden;
+      cursor:default;
+      transition:background .45s var(--ease),transform .45s var(--ease);
+      border:1px solid rgba(0,0,0,.05);
+    }
+    .svc-card::after{content:'';position:absolute;bottom:0;left:0;width:0;height:3px;background:var(--red);transition:width .55s var(--ease);}
+    .svc-card:hover::after{width:100%;}
+    .svc-card:hover{background:var(--black);transform:translateY(-4px);}
+    .svc-card:hover .sc-n{color:rgba(185,20,20,.12);}
+    .svc-card:hover .sc-title{color:var(--white);}
+    .svc-card:hover .sc-desc{color:rgba(255,255,255,.45);}
+    .svc-card:hover .sc-icon{border-color:var(--red);background:rgba(185,20,20,.1);}
+    .svc-card:hover .sc-icon svg{stroke:var(--red);}
+    .svc-card:hover .sc-items .si{color:rgba(255,255,255,.45);}
+    .svc-card:hover .sc-items .si::before{background:var(--red);}
+
+    .sc-n{position:absolute;top:16px;right:20px;font-family:'Playfair Display',serif;font-size:6rem;font-weight:900;color:rgba(0,0,0,.04);line-height:1;transition:color .4s;}
+    .sc-icon{width:52px;height:52px;border:1.5px solid rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;margin-bottom:30px;transition:border-color .4s,background .4s;}
+    .sc-icon svg{width:22px;height:22px;stroke:var(--mid);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:stroke .4s;}
+    .sc-label{font-size:.62rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin-bottom:12px;}
+    .sc-title{font-family:'Playfair Display',serif;font-size:1.55rem;font-weight:700;color:var(--ink);line-height:1.2;margin-bottom:16px;transition:color .4s;}
+    .sc-desc{font-size:.88rem;font-weight:300;color:var(--mid);line-height:1.85;transition:color .4s;}
+    .sc-items{margin-top:28px;padding-top:22px;border-top:1px solid rgba(0,0,0,.06);display:flex;flex-direction:column;gap:9px;}
+    .si{display:flex;align-items:center;gap:12px;font-size:.8rem;font-weight:400;color:var(--soft);transition:color .35s;}
+    .si::before{content:'';flex-shrink:0;width:4px;height:4px;border-radius:50%;background:var(--red);opacity:.6;transition:background .35s;}
+
+    /* ── ABOUT ───────────────────────────────────── */
+    #about{padding:136px 0;background:var(--dark);position:relative;overflow:hidden;}
+
+    .about-bg{position:absolute;top:50%;left:-60px;transform:translateY(-50%);font-family:'Playfair Display',serif;font-size:22vw;font-weight:900;color:rgba(255,255,255,.02);line-height:1;pointer-events:none;user-select:none;}
+
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center;position:relative;z-index:1;}
+
+    .ab-img{position:relative;}
+    .ab-frame{
+      aspect-ratio:4/5;background:var(--dark2);overflow:hidden;
+      position:relative;
+    }
+    /* Placeholder image area with red geometric accent */
+    .ab-frame-inner{
+      width:100%;height:100%;
+      background:linear-gradient(135deg, #141418 60%, #1a0a0a);
+      display:flex;align-items:center;justify-content:center;
+      position:relative;
+    }
+    .ab-frame-inner img{
+      width:100%;height:100%;object-fit:cover;object-position:center;
+      filter:grayscale(20%) contrast(1.05);
+      transition:filter .6s,transform .7s var(--ease);
+    }
+    .ab-frame-inner:hover img{filter:grayscale(0%);transform:scale(1.04);}
+    .ab-placeholder{font-family:'Playfair Display',serif;font-size:4rem;font-weight:900;font-style:italic;color:rgba(255,255,255,.06);text-align:center;}
+
+    .ab-deco-line{position:absolute;top:30px;left:30px;right:-30px;bottom:-30px;border:2px solid var(--red);opacity:.2;pointer-events:none;transition:opacity .4s;}
+    .ab-img:hover .ab-deco-line{opacity:.5;}
+
+    .ab-tag{position:absolute;bottom:-18px;left:-18px;background:var(--red);color:var(--white);padding:18px 28px;font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;}
+
+    /* About text */
+    .ab-content .tag{margin-bottom:8px;}
+    .ab-content .h2{margin-bottom:0;}
+    .ab-quote{
+      font-family:'Playfair Display',serif;
+      font-size:1.5rem;font-style:italic;font-weight:400;
+      color:rgba(255,255,255,.55);line-height:1.6;
+      padding-left:24px;
+      border-left:3px solid var(--red);
+      margin:30px 0;
+    }
+    .ab-body p{font-size:.97rem;font-weight:300;color:rgba(255,255,255,.45);line-height:1.95;margin-bottom:16px;}
+
+    .ab-vals{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:36px;}
+    .ab-val{
+      background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);
+      padding:22px 24px;
+      transition:background .35s,border-color .35s;
+    }
+    .ab-val:hover{background:rgba(185,20,20,.07);border-color:rgba(185,20,20,.3);}
+    .av-icon{width:30px;height:30px;margin-bottom:14px;}
+    .av-icon svg{width:22px;height:22px;stroke:var(--red);fill:none;stroke-width:1.5;stroke-linecap:round;}
+    .av-title{font-size:.82rem;font-weight:600;letter-spacing:.06em;color:var(--white);margin-bottom:6px;}
+    .av-text{font-size:.78rem;font-weight:300;color:rgba(255,255,255,.38);line-height:1.65;}
+
+    /* ── NUMBERS ─────────────────────────────────── */
+    #numbers{padding:96px 0;background:var(--black);}
+    .num-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;}
+    .num-card{
+      padding:52px 48px;
+      border-right:1px solid rgba(255,255,255,.06);
+      text-align:center;
+      position:relative;
+      transition:background .35s;
+    }
+    .num-card:last-child{border-right:none;}
+    .num-card:hover{background:rgba(185,20,20,.05);}
+    .nc-n{font-family:'Playfair Display',serif;font-size:3.5rem;font-weight:900;color:var(--white);line-height:1;}
+    .nc-n em{font-style:normal;color:var(--red);}
+    .nc-l{font-size:.7rem;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-top:10px;}
+    .nc-bar{width:0;height:2px;background:var(--red);margin:20px auto 0;transition:width .8s var(--eout);}
+    .num-card.in .nc-bar{width:40px;}
+
+    /* ── TEAM ────────────────────────────────────── */
+    #team{padding:136px 0;background:var(--cream);}
+    .team-head{text-align:center;margin-bottom:80px;}
+    .team-head .tag{justify-content:center;}
+
+    .team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;}
+
+    .tm-card{
+      background:var(--white);
+      border:1px solid rgba(0,0,0,.06);
+      overflow:hidden;
+      transition:transform .45s var(--ease),box-shadow .45s;
+    }
+    .tm-card:hover{transform:translateY(-8px);box-shadow:0 24px 56px rgba(0,0,0,.12);}
+
+    .tm-photo{
+      aspect-ratio:1/1;
+      background:var(--dark);
+      overflow:hidden;position:relative;
+    }
+    .tm-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;filter:grayscale(30%);transition:filter .5s,transform .6s var(--ease);}
+    .tm-card:hover .tm-photo img{filter:grayscale(0%);transform:scale(1.06);}
+
+    .tm-ph-placeholder{
+      width:100%;height:100%;
+      display:flex;align-items:center;justify-content:center;
+      background:linear-gradient(135deg,#141418,#1e0808);
+    }
+    .tm-ph-placeholder span{font-family:'Playfair Display',serif;font-size:3rem;font-weight:900;font-style:italic;color:rgba(255,255,255,.06);}
+
+    .tm-overlay{
+      position:absolute;bottom:0;left:0;right:0;
+      padding:16px 20px;
+      background:var(--red);
+      transform:translateY(100%);
+      transition:transform .4s var(--ease);
+    }
+    .tm-card:hover .tm-overlay{transform:translateY(0);}
+    .tm-overlay a{font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--white);display:flex;align-items:center;gap:8px;}
+    .tm-overlay a svg{width:14px;height:14px;stroke:var(--white);fill:none;stroke-width:2;}
+
+    .tm-info{padding:28px 30px 32px;}
+    .tm-name{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;color:var(--ink);margin-bottom:4px;}
+    .tm-role{font-size:.75rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:14px;}
+    .tm-spec{font-size:.85rem;font-weight:300;color:var(--mid);line-height:1.7;}
+
+    /* ── PROCESS ─────────────────────────────────── */
+    #process{padding:136px 0;background:var(--white);}
+    .proc-head{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:80px;}
+
+    .proc-list{display:grid;grid-template-columns:1fr;gap:0;}
+    .proc-item{
+      display:grid;grid-template-columns:80px 1fr;gap:36px;align-items:start;
+      padding:40px 0;
+      border-bottom:1px solid rgba(0,0,0,.07);
+      transition:background .35s;
+      cursor:default;
+    }
+    .proc-item:first-child{border-top:1px solid rgba(0,0,0,.07);}
+    .proc-item:hover{padding-left:16px;}
+    .pi-n{font-family:'Playfair Display',serif;font-size:3rem;font-weight:900;color:rgba(0,0,0,.06);line-height:1;padding-top:4px;transition:color .35s;}
+    .proc-item:hover .pi-n{color:rgba(185,20,20,.15);}
+    .pi-title{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--ink);margin-bottom:10px;}
+    .pi-desc{font-size:.9rem;font-weight:300;color:var(--mid);line-height:1.85;}
+
+    /* ── CONTACT ─────────────────────────────────── */
+    #contact{padding:136px 0;background:var(--black);position:relative;overflow:hidden;}
+    #contact::before{
+      content:'';position:absolute;inset:0;pointer-events:none;
+      background:radial-gradient(ellipse 80% 60% at 90% 10%, rgba(185,20,20,.07), transparent 55%);
+    }
+
+    .ct-grid{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:start;}
+
+    .ct-left .tag{margin-bottom:10px;}
+    .ct-left .h2{margin-bottom:0;}
+
+    .ct-items{display:flex;flex-direction:column;gap:28px;margin-top:46px;}
+    .ct-item{display:flex;gap:20px;align-items:flex-start;transition:padding-left .35s var(--ease);}
+    .ct-item:hover{padding-left:6px;}
+    .ct-ico{width:46px;height:46px;flex-shrink:0;border:1px solid rgba(185,20,20,.25);display:flex;align-items:center;justify-content:center;transition:border-color .35s,background .35s;}
+    .ct-item:hover .ct-ico{border-color:var(--red);background:rgba(185,20,20,.1);}
+    .ct-ico svg{width:18px;height:18px;}
+    .ct-lbl{font-size:.65rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:4px;}
+    .ct-val{font-size:.97rem;font-weight:300;color:rgba(255,255,255,.65);}
+    .ct-val a{transition:color .3s;}
+    .ct-val a:hover{color:var(--red);}
+
+    .ct-socials{display:flex;gap:12px;margin-top:40px;}
+    .ct-soc{width:44px;height:44px;border:1px solid rgba(185,20,20,.2);display:flex;align-items:center;justify-content:center;transition:border-color .35s,background .35s,transform .35s;}
+    .ct-soc:hover{border-color:var(--red);background:rgba(185,20,20,.1);transform:translateY(-4px);}
+    .ct-soc svg{width:17px;height:17px;}
+
+    /* Form */
+    .ct-form{display:flex;flex-direction:column;gap:16px;}
+    .fg input,.fg textarea{
+      width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(185,20,20,.14);
+      padding:18px 20px;font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:300;
+      color:var(--white);outline:none;-webkit-appearance:none;
+      transition:border-color .35s,background .35s;
+    }
+    .fg input:focus,.fg textarea:focus{border-color:rgba(185,20,20,.55);background:rgba(185,20,20,.04);}
+    .fg input::placeholder,.fg textarea::placeholder{color:rgba(255,255,255,.22);font-weight:300;}
+    .fg textarea{resize:none;height:128px;}
+
+    .ct-row2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+
+    .f-btn{
+      align-self:flex-start;
+      font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+      color:var(--white);background:var(--red);padding:17px 40px;
+      transition:background .35s,transform .35s,box-shadow .35s;
+    }
+    .f-btn:hover{background:var(--red-l);transform:translateY(-2px);box-shadow:0 10px 28px rgba(185,20,20,.35);}
+    .f-btn.ok{background:#2E7D5A;color:var(--white);}
+
+    /* ── FOOTER ──────────────────────────────────── */
+    footer{background:#060608;border-top:1px solid rgba(185,20,20,.12);padding:40px 0;}
+    .ft-inner{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;}
+    .ft-logo{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--white);letter-spacing:.04em;}
+    .ft-logo em{font-style:normal;color:var(--red);}
+    .ft-copy{font-size:.72rem;font-weight:300;color:rgba(255,255,255,.25);}
+    .ft-links{display:flex;gap:28px;}
+    .ft-links a{font-size:.72rem;color:rgba(255,255,255,.3);transition:color .3s;}
+    .ft-links a:hover{color:var(--red);}
+
+    /* ── RESPONSIVE ──────────────────────────────── */
+    @media(max-width:1100px){
+      #hero{grid-template-columns:1fr;}
+      .h-right{display:none;}
+      .svc-head{grid-template-columns:1fr;}
+      .about-grid,.ct-grid,.proc-head{grid-template-columns:1fr;gap:56px;}
+      .num-grid{grid-template-columns:repeat(2,1fr);}
+      .team-grid{grid-template-columns:1fr 1fr;}
+      .svc-grid{grid-template-columns:1fr;}
+    }
+    @media(max-width:768px){
+      #nav{padding:18px 24px;}
+      #nav.s{padding:14px 24px;}
+      .n-links,.n-cta{display:none;}
+      .n-burger{display:flex;}
+      .wrap{padding:0 24px;}
+      #services,#about,#numbers,#team,#process,#contact{padding:80px 0;}
+      .team-grid{grid-template-columns:1fr;}
+      .num-grid{grid-template-columns:1fr 1fr;}
+      .ab-vals{grid-template-columns:1fr;}
+      .ct-row2{grid-template-columns:1fr;}
+      .h-deco{font-size:52vw;}
+      .h-left{padding:120px 24px 64px;}
+      .ft-inner{flex-direction:column;text-align:center;}
+      body{cursor:auto;}
+      #c1,#c2{display:none;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOADER -->
+  <div id="load">
+    <div class="ld-logo">L&amp;A</div>
+    <div class="ld-bar"></div>
+    <div class="ld-sub">Cabinet d'Avocats</div>
+  </div>
+
+  <!-- CURSOR -->
+  <div id="c1"></div>
+  <div id="c2"></div>
+
+  <!-- DRAWER -->
+  <div id="drawer">
+    <a href="#services"  onclick="cd()">Domaines</a>
+    <a href="#about"     onclick="cd()">Le cabinet</a>
+    <a href="#team"      onclick="cd()">L'équipe</a>
+    <a href="#process"   onclick="cd()">Notre approche</a>
+    <a href="#contact"   onclick="cd()">Contact</a>
+  </div>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <a href="#" class="n-logo">Lefèvre <em>&amp;</em> Associés</a>
+    <ul class="n-links">
+      <li><a href="#services">Domaines</a></li>
+      <li><a href="#about">Le cabinet</a></li>
+      <li><a href="#team">L'équipe</a></li>
+      <li><a href="#process">Notre approche</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="tel:+33140000000" class="n-cta">+33 1 40 00 00 00</a>
+    <button class="n-burger" id="burger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ── HERO ────────────────────────────────────── -->
+  <section id="hero">
+    <div class="h-left">
+      <div class="h-deco">L</div>
+      <div class="h-stripe"></div>
+
+      <p class="h-eyebrow">Cabinet d'Avocats · Paris</p>
+      <h1 class="h-firm">
+        <span class="h-firm-line"><span class="h-firm-inner">Lefèvre</span></span>
+        <span class="h-firm-line"><span class="h-firm-inner"><em>&amp;</em> Associés</span></span>
+      </h1>
+      <div class="h-divider"></div>
+      <p class="h-tagline">
+        Défense de vos intérêts avec rigueur, engagement et une excellence juridique reconnue depuis 1998.
+      </p>
+      <div class="h-cta-row">
+        <a href="#contact" class="btn-red"><span>Prendre rendez-vous</span></a>
+        <a href="#services" class="btn-line">
+          Nos domaines
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="h-stats">
+        <div>
+          <div class="hs-n">26<em>+</em></div>
+          <div class="hs-l">Années d'expérience</div>
+        </div>
+        <div>
+          <div class="hs-n">4</div>
+          <div class="hs-l">Domaines d'expertise</div>
+        </div>
+        <div>
+          <div class="hs-n">98<em>%</em></div>
+          <div class="hs-l">Clients satisfaits</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="h-right">
+      <div class="h-bgquote">Justice</div>
+      <div class="h-services">
+        <div class="h-svc">
+          <div>
+            <div class="hs-num">01 — Domaine</div>
+            <div class="hs-title">Droit des Affaires</div>
+          </div>
+          <div class="hs-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        </div>
+        <div class="h-svc">
+          <div>
+            <div class="hs-num">02 — Domaine</div>
+            <div class="hs-title">Droit Pénal</div>
+          </div>
+          <div class="hs-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        </div>
+        <div class="h-svc">
+          <div>
+            <div class="hs-num">03 — Domaine</div>
+            <div class="hs-title">Droit Immobilier</div>
+          </div>
+          <div class="hs-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        </div>
+        <div class="h-svc">
+          <div>
+            <div class="hs-num">04 — Domaine</div>
+            <div class="hs-title">Droit de la Famille</div>
+          </div>
+          <div class="hs-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        </div>
+      </div>
+      <div class="h-scroll">
+        <span class="h-scroll-lbl">Défiler</span>
+        <div class="h-scroll-bar"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── MARQUEE STRIP ─────────────────────────── -->
+  <div id="strip">
+    <div class="strip-track">
+      <span class="strip-item">Droit des Affaires</span><span class="strip-dot">·</span>
+      <span class="strip-item">Droit Pénal</span><span class="strip-dot">·</span>
+      <span class="strip-item">Droit Immobilier</span><span class="strip-dot">·</span>
+      <span class="strip-item">Droit de la Famille</span><span class="strip-dot">·</span>
+      <span class="strip-item">Excellence Juridique</span><span class="strip-dot">·</span>
+      <span class="strip-item">Conseil Stratégique</span><span class="strip-dot">·</span>
+      <span class="strip-item">Contentieux</span><span class="strip-dot">·</span>
+      <span class="strip-item">Droit des Affaires</span><span class="strip-dot">·</span>
+      <span class="strip-item">Droit Pénal</span><span class="strip-dot">·</span>
+      <span class="strip-item">Droit Immobilier</span><span class="strip-dot">·</span>
+      <span class="strip-item">Droit de la Famille</span><span class="strip-dot">·</span>
+      <span class="strip-item">Excellence Juridique</span><span class="strip-dot">·</span>
+      <span class="strip-item">Conseil Stratégique</span><span class="strip-dot">·</span>
+      <span class="strip-item">Contentieux</span><span class="strip-dot">·</span>
+    </div>
+  </div>
+
+  <!-- ── SERVICES ──────────────────────────────── -->
+  <section id="services">
+    <div class="wrap">
+      <div class="svc-head">
+        <div>
+          <p class="tag rv">Domaines d'expertise</p>
+          <h2 class="h2 rv d1">Quatre piliers,<br><em>une seule ambition</em></h2>
+        </div>
+        <p class="rv d2" style="font-size:.97rem;font-weight:300;color:var(--mid);line-height:1.9;">
+          Notre cabinet intervient dans des domaines du droit complémentaires, pour vous offrir une couverture juridique globale et cohérente.
+        </p>
+      </div>
+
+      <div class="svc-grid">
+
+        <div class="svc-card rv">
+          <div class="sc-n">01</div>
+          <div class="sc-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>
+          </div>
+          <div class="sc-label">Domaine 01</div>
+          <h3 class="sc-title">Droit des<br>Affaires</h3>
+          <p class="sc-desc">Conseil et défense des entreprises dans toutes leurs opérations : création, contrats commerciaux, fusions-acquisitions, litiges inter-entreprises.</p>
+          <div class="sc-items">
+            <div class="si">Droit des sociétés et gouvernance</div>
+            <div class="si">Contrats commerciaux</div>
+            <div class="si">Fusions &amp; acquisitions</div>
+            <div class="si">Contentieux commercial</div>
+          </div>
+        </div>
+
+        <div class="svc-card rv d1">
+          <div class="sc-n">02</div>
+          <div class="sc-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div class="sc-label">Domaine 02</div>
+          <h3 class="sc-title">Droit<br>Pénal</h3>
+          <p class="sc-desc">Défense pénale des personnes physiques et morales, de la garde à vue à l'appel. Assistance à toutes les étapes de la procédure judiciaire.</p>
+          <div class="sc-items">
+            <div class="si">Droit pénal général</div>
+            <div class="si">Droit pénal des affaires</div>
+            <div class="si">Assistance garde à vue</div>
+            <div class="si">Droit pénal médical</div>
+          </div>
+        </div>
+
+        <div class="svc-card rv d2">
+          <div class="sc-n">03</div>
+          <div class="sc-icon">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <div class="sc-label">Domaine 03</div>
+          <h3 class="sc-title">Droit<br>Immobilier</h3>
+          <p class="sc-desc">Accompagnement dans toutes vos opérations immobilières : acquisition, construction, baux, copropriété, contentieux immobilier.</p>
+          <div class="sc-items">
+            <div class="si">Transactions &amp; due diligence</div>
+            <div class="si">Baux commerciaux et d'habitation</div>
+            <div class="si">Droit de la construction</div>
+            <div class="si">Copropriété &amp; urbanisme</div>
+          </div>
+        </div>
+
+        <div class="svc-card rv d3">
+          <div class="sc-n">04</div>
+          <div class="sc-icon">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+          </div>
+          <div class="sc-label">Domaine 04</div>
+          <h3 class="sc-title">Droit de<br>la Famille</h3>
+          <p class="sc-desc">Protection de vos intérêts et de ceux de vos proches dans les moments difficiles : divorce, garde d'enfants, successions, régimes matrimoniaux.</p>
+          <div class="sc-items">
+            <div class="si">Divorce &amp; séparation</div>
+            <div class="si">Garde des enfants &amp; autorité parentale</div>
+            <div class="si">Successions &amp; donations</div>
+            <div class="si">Régimes matrimoniaux</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ABOUT ──────────────────────────────────── -->
+  <section id="about">
+    <div class="about-bg">LA</div>
+    <div class="wrap">
+      <div class="about-grid">
+
+        <div class="ab-img rvl">
+          <div class="ab-frame">
+            <div class="ab-frame-inner">
+              <!-- Replace src with actual photo -->
+              <img src="" alt="Cabinet Lefèvre &amp; Associés" onerror="this.style.display='none'"/>
+              <div class="ab-placeholder">L&amp;A</div>
+            </div>
+          </div>
+          <div class="ab-deco-line"></div>
+          <div class="ab-tag">Fondé en 1998</div>
+        </div>
+
+        <div class="ab-content">
+          <p class="tag rv">Le cabinet</p>
+          <h2 class="h2 wh rv d1">Au service de<br><em>votre justice</em></h2>
+          <blockquote class="ab-quote rv d2">
+            « La loi est l'expression de la volonté générale — nous en sommes les gardiens. »
+          </blockquote>
+          <div class="ab-body rv d3">
+            <p>Fondé en 1998 par Maître Isabelle Lefèvre, le cabinet Lefèvre &amp; Associés s'est imposé comme l'une des références parisiennes en droit des affaires, droit pénal et droit immobilier.</p>
+            <p>Notre approche est fondée sur l'écoute, la rigueur et un engagement total envers nos clients. Chaque dossier est traité avec la même exigence, qu'il s'agisse d'un particulier ou d'un grand groupe.</p>
+          </div>
+          <div class="ab-vals rv d4">
+            <div class="ab-val">
+              <div class="av-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+              <div class="av-title">Rigueur</div>
+              <div class="av-text">Chaque dossier analysé avec la plus grande précision juridique.</div>
+            </div>
+            <div class="ab-val">
+              <div class="av-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+              <div class="av-title">Réactivité</div>
+              <div class="av-text">Disponibles et réactifs pour répondre à vos urgences juridiques.</div>
+            </div>
+            <div class="ab-val">
+              <div class="av-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
+              <div class="av-title">Proximité</div>
+              <div class="av-text">Une relation humaine et personnalisée avec chaque client.</div>
+            </div>
+            <div class="ab-val">
+              <div class="av-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+              <div class="av-title">Excellence</div>
+              <div class="av-text">26 ans d'expertise au service de vos intérêts.</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── NUMBERS ────────────────────────────────── -->
+  <section id="numbers">
+    <div class="wrap">
+      <div class="num-grid">
+        <div class="num-card rv">
+          <div class="nc-n">26<em>+</em></div>
+          <div class="nc-l">Années d'expérience</div>
+          <div class="nc-bar"></div>
+        </div>
+        <div class="num-card rv d1">
+          <div class="nc-n">1<em>200</em></div>
+          <div class="nc-l">Dossiers traités</div>
+          <div class="nc-bar"></div>
+        </div>
+        <div class="num-card rv d2">
+          <div class="nc-n">8</div>
+          <div class="nc-l">Avocats associés</div>
+          <div class="nc-bar"></div>
+        </div>
+        <div class="num-card rv d3">
+          <div class="nc-n">98<em>%</em></div>
+          <div class="nc-l">Taux de satisfaction</div>
+          <div class="nc-bar"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TEAM ───────────────────────────────────── -->
+  <section id="team">
+    <div class="wrap">
+      <div class="team-head">
+        <p class="tag rv">L'équipe</p>
+        <h2 class="h2 rv d1">Des avocats à votre<br><em>service</em></h2>
+      </div>
+      <div class="team-grid">
+
+        <div class="tm-card rv">
+          <div class="tm-photo">
+            <div class="tm-ph-placeholder"><span>IL</span></div>
+            <div class="tm-overlay">
+              <a href="mailto:i.lefevre@cabinet-la.fr">
+                Contacter
+                <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="tm-info">
+            <div class="tm-name">Maître Isabelle Lefèvre</div>
+            <div class="tm-role">Associée fondatrice</div>
+            <div class="tm-spec">Spécialiste en droit pénal et droit pénal des affaires. Barreau de Paris depuis 1997.</div>
+          </div>
+        </div>
+
+        <div class="tm-card rv d1">
+          <div class="tm-photo">
+            <div class="tm-ph-placeholder"><span>NM</span></div>
+            <div class="tm-overlay">
+              <a href="mailto:n.martin@cabinet-la.fr">
+                Contacter
+                <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="tm-info">
+            <div class="tm-name">Maître Nicolas Martin</div>
+            <div class="tm-role">Associé</div>
+            <div class="tm-spec">Expert en droit des affaires et fusions-acquisitions. Ancien avocat chez un magic circle londonien.</div>
+          </div>
+        </div>
+
+        <div class="tm-card rv d2">
+          <div class="tm-photo">
+            <div class="tm-ph-placeholder"><span>SB</span></div>
+            <div class="tm-overlay">
+              <a href="mailto:s.bernard@cabinet-la.fr">
+                Contacter
+                <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="tm-info">
+            <div class="tm-name">Maître Sophie Bernard</div>
+            <div class="tm-role">Associée</div>
+            <div class="tm-spec">Spécialiste en droit de la famille et droit immobilier. Médiateur certifiée.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PROCESS ────────────────────────────────── -->
+  <section id="process">
+    <div class="wrap">
+      <div class="proc-head">
+        <div>
+          <p class="tag rv">Notre approche</p>
+          <h2 class="h2 rv d1">Un accompagnement<br><em>sur mesure</em></h2>
+        </div>
+        <p class="rv d2" style="font-size:.97rem;font-weight:300;color:var(--mid);line-height:1.9;align-self:flex-end;">
+          Chaque dossier suit un processus rigoureux, conçu pour maximiser vos chances de succès.
+        </p>
+      </div>
+
+      <div class="proc-list">
+        <div class="proc-item rv">
+          <div class="pi-n">01</div>
+          <div>
+            <div class="pi-title">Consultation initiale</div>
+            <p class="pi-desc">Un premier rendez-vous confidentiel pour analyser votre situation, évaluer les enjeux et définir ensemble la meilleure stratégie juridique. Sans engagement.</p>
+          </div>
+        </div>
+        <div class="proc-item rv d1">
+          <div class="pi-n">02</div>
+          <div>
+            <div class="pi-title">Analyse &amp; stratégie</div>
+            <p class="pi-desc">Nos avocats étudient en profondeur votre dossier, la jurisprudence applicable et construisent une stratégie de défense ou de conseil personnalisée.</p>
+          </div>
+        </div>
+        <div class="proc-item rv d2">
+          <div class="pi-n">03</div>
+          <div>
+            <div class="pi-title">Action &amp; défense</div>
+            <p class="pi-desc">Nous agissons avec détermination — négociation, rédaction d'actes, plaidoirie, recours — en vous tenant informé à chaque étape de la procédure.</p>
+          </div>
+        </div>
+        <div class="proc-item rv d3">
+          <div class="pi-n">04</div>
+          <div>
+            <div class="pi-title">Suivi &amp; résolution</div>
+            <p class="pi-desc">Nous assurons un suivi rigoureux jusqu'à la résolution complète de votre affaire, et restons disponibles pour tout besoin ultérieur.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONTACT ────────────────────────────────── -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="ct-grid">
+
+        <div class="ct-left">
+          <p class="tag rv">Contact</p>
+          <h2 class="h2 wh rv d1">Parlons de<br><em>votre dossier</em></h2>
+          <div class="red-line rv d2"></div>
+          <p class="rv d3" style="font-size:.97rem;font-weight:300;color:rgba(255,255,255,.45);line-height:1.9;max-width:420px;">
+            Première consultation offerte. Contactez-nous pour un rendez-vous confidentiel avec l'un de nos avocats.
+          </p>
+
+          <div class="ct-items rv d4">
+            <div class="ct-item">
+              <div class="ct-ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.5" stroke-linecap="round">
+                  <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.78a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="ct-lbl">Téléphone</div>
+                <div class="ct-val"><a href="tel:+33140000000">+33 1 40 00 00 00</a></div>
+              </div>
+            </div>
+            <div class="ct-item">
+              <div class="ct-ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.5" stroke-linecap="round">
+                  <rect x="3" y="5" width="18" height="14" rx="2"/>
+                  <polyline points="3,5 12,13 21,5"/>
+                </svg>
+              </div>
+              <div>
+                <div class="ct-lbl">Email</div>
+                <div class="ct-val"><a href="mailto:contact@cabinet-la.fr">contact@cabinet-la.fr</a></div>
+              </div>
+            </div>
+            <div class="ct-item">
+              <div class="ct-ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.5" stroke-linecap="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+              </div>
+              <div>
+                <div class="ct-lbl">Adresse</div>
+                <div class="ct-val">12 rue de la Paix, 75001 Paris</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ct-socials rv d5">
+            <a class="ct-soc" href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="rgba(255,255,255,.55)" stroke="none">
+                <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/>
+                <circle cx="4" cy="4" r="2"/>
+              </svg>
+            </a>
+            <a class="ct-soc" href="https://twitter.com" target="_blank" rel="noopener" aria-label="Twitter">
+              <svg viewBox="0 0 24 24" fill="rgba(255,255,255,.55)" stroke="none">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+            </a>
+            <a class="ct-soc" href="mailto:contact@cabinet-la.fr" aria-label="Email">
+              <svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.5" stroke-linecap="round">
+                <rect x="3" y="5" width="18" height="14" rx="2"/>
+                <polyline points="3,5 12,13 21,5"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="rv d2">
+          <form class="ct-form" id="cform">
+            <div class="ct-row2">
+              <div class="fg"><input type="text" placeholder="Prénom" required></div>
+              <div class="fg"><input type="text" placeholder="Nom" required></div>
+            </div>
+            <div class="fg"><input type="email" placeholder="Email" required></div>
+            <div class="fg"><input type="tel" placeholder="Téléphone"></div>
+            <div class="fg">
+              <select style="width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(185,20,20,.14);padding:18px 20px;font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:300;color:rgba(255,255,255,.55);outline:none;-webkit-appearance:none;appearance:none;cursor:pointer;transition:border-color .35s;">
+                <option value="" style="background:#111116">Domaine concerné</option>
+                <option value="affaires" style="background:#111116">Droit des Affaires</option>
+                <option value="penal" style="background:#111116">Droit Pénal</option>
+                <option value="immobilier" style="background:#111116">Droit Immobilier</option>
+                <option value="famille" style="background:#111116">Droit de la Famille</option>
+                <option value="autre" style="background:#111116">Autre</option>
+              </select>
+            </div>
+            <div class="fg"><textarea placeholder="Décrivez brièvement votre situation…"></textarea></div>
+            <button type="submit" class="f-btn" id="fsub">Envoyer ma demande</button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ─────────────────────────────────── -->
+  <footer>
+    <div class="wrap">
+      <div class="ft-inner">
+        <div class="ft-logo">Lefèvre <em>&amp;</em> Associés</div>
+        <div class="ft-copy">© 2026 Lefèvre &amp; Associés — Tous droits réservés</div>
+        <div class="ft-links">
+          <a href="#services">Domaines</a>
+          <a href="#team">L'équipe</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── SCRIPTS ───────────────────────────────── -->
+  <script>
+    /* Loader */
+    window.addEventListener('load', () => setTimeout(() => document.getElementById('load').classList.add('out'), 2000));
+
+    /* Cursor */
+    const d1 = document.getElementById('c1');
+    const d2 = document.getElementById('c2');
+    let mx=0,my=0,rx=0,ry=0;
+    document.addEventListener('mousemove', e => {
+      mx=e.clientX; my=e.clientY;
+      d1.style.transform=`translate(${mx-4}px,${my-4}px)`;
+    });
+    (function raf(){
+      rx+=(mx-rx)*.12; ry+=(my-ry)*.12;
+      d2.style.transform=`translate(${rx-17}px,${ry-17}px)`;
+      requestAnimationFrame(raf);
+    })();
+    document.querySelectorAll('a,button,.svc-card,.h-svc,.tm-card,.proc-item').forEach(el=>{
+      el.addEventListener('mouseenter',()=>document.body.classList.add('ch'));
+      el.addEventListener('mouseleave',()=>document.body.classList.remove('ch'));
+    });
+
+    /* Nav */
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll',()=>nav.classList.toggle('s',window.scrollY>60),{passive:true});
+
+    /* Burger */
+    const burger=document.getElementById('burger');
+    const drawer=document.getElementById('drawer');
+    let dOpen=false;
+    burger.addEventListener('click',()=>{dOpen=!dOpen;drawer.classList.toggle('o',dOpen);});
+    function cd(){dOpen=false;drawer.classList.remove('o');}
+
+    /* Reveal */
+    const obs=new IntersectionObserver(es=>{
+      es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');}});
+    },{threshold:.1,rootMargin:'0px 0px -52px 0px'});
+    document.querySelectorAll('.rv,.rvl,.rvr').forEach(el=>obs.observe(el));
+
+    /* Number bars */
+    const numObs=new IntersectionObserver(es=>{
+      es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');});
+    },{threshold:.4});
+    document.querySelectorAll('.num-card').forEach(c=>numObs.observe(c));
+
+    /* Form */
+    document.getElementById('cform').addEventListener('submit',function(e){
+      e.preventDefault();
+      const b=document.getElementById('fsub');
+      b.textContent='Demande envoyée ✓';b.classList.add('ok');
+      setTimeout(()=>{b.textContent='Envoyer ma demande';b.classList.remove('ok');this.reset();},3500);
+    });
+
+    /* Smooth scroll */
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click',e=>{
+        const t=document.querySelector(a.getAttribute('href'));
+        if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}
+      });
+    });
+
+    /* Parallax hero left */
+    const hl=document.querySelector('.h-left');
+    window.addEventListener('scroll',()=>{
+      const y=window.scrollY;
+      if(y<window.innerHeight&&hl){
+        hl.style.transform=`translateY(${y*.22}px)`;
+      }
+    },{passive:true});
+  </script>
+</body>
+</html>

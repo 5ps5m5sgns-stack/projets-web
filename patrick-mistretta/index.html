@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patrick Mistretta — Expert en Droit Pénal et Médical</title>
+  <meta name="description" content="Patrick Mistretta — Docteur en droit, spécialiste en droit pénal médical, droit pénal et droit médical. Auteur de l'ouvrage Droit Pénal Médical (LGDJ)." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── TOKENS ─────────────────────────────────────────── */
+    :root {
+      --navy:        #0C1A3A;
+      --navy-mid:    #152240;
+      --navy-light:  #1D2E55;
+      --gold:        #C9A84C;
+      --gold-bright: #DFC06A;
+      --gold-dim:    #8B6B28;
+      --gold-pale:   #F6EFDC;
+      --cream:       #FAF8F3;
+      --white:       #FFFFFF;
+      --ink:         #181828;
+      --ink-mid:     #464660;
+      --ink-soft:    #8A8AA8;
+      --border-gold: rgba(201,168,76,.22);
+      --border-gray: #E4E2DC;
+      --ease:        cubic-bezier(.25,.46,.45,.94);
+      --ease-out:    cubic-bezier(.16,1,.3,1);
+    }
+
+    /* ─── RESET ─────────────────────────────────────────── */
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    img { display:block; max-width:100%; height:auto; }
+    a   { text-decoration:none; color:inherit; }
+    ul  { list-style:none; }
+    button { font-family:inherit; cursor:pointer; border:none; background:none; }
+
+    /* ─── CURSOR ─────────────────────────────────────────── */
+    #cur-dot {
+      width:10px; height:10px;
+      background:var(--gold);
+      border-radius:50%;
+      position:fixed; top:0; left:0;
+      pointer-events:none; z-index:9999;
+      will-change:transform;
+    }
+    #cur-ring {
+      width:38px; height:38px;
+      border:1.5px solid var(--gold);
+      border-radius:50%;
+      position:fixed; top:0; left:0;
+      pointer-events:none; z-index:9998;
+      opacity:.55;
+      will-change:transform;
+      transition:opacity .3s, border-color .3s;
+    }
+    .cursor-hover #cur-ring {
+      border-color:var(--gold-bright);
+      opacity:.85;
+      transform:scale(1.6) !important;
+    }
+
+    /* ─── LOADER ─────────────────────────────────────────── */
+    #loader {
+      position:fixed; inset:0;
+      background:var(--navy);
+      z-index:9000;
+      display:flex; flex-direction:column;
+      align-items:center; justify-content:center;
+      gap:22px;
+      transition:opacity .7s var(--ease), visibility .7s;
+    }
+    #loader.out { opacity:0; visibility:hidden; }
+
+    .loader-name {
+      font-family:'Cormorant Garamond', serif;
+      font-size:1.6rem; font-weight:400;
+      letter-spacing:.35em;
+      text-transform:uppercase;
+      color:var(--white);
+    }
+    .loader-bar {
+      width:0; height:1px;
+      background:var(--gold);
+      animation:lBar 1.6s var(--ease-out) .2s forwards;
+    }
+    .loader-sub {
+      font-size:.65rem; font-weight:500;
+      letter-spacing:.3em; text-transform:uppercase;
+      color:rgba(255,255,255,.3);
+      opacity:0;
+      animation:fadeIn .6s ease 1.2s forwards;
+    }
+    @keyframes lBar { to { width:160px } }
+    @keyframes fadeIn { to { opacity:1 } }
+
+    /* ─── NAV ────────────────────────────────────────────── */
+    #nav {
+      position:fixed; top:0; left:0; width:100%;
+      z-index:800;
+      padding:30px 64px;
+      display:flex; align-items:center; justify-content:space-between;
+      transition:padding .4s var(--ease), background .4s, box-shadow .4s;
+    }
+    #nav.solid {
+      background:rgba(12,26,58,.96);
+      backdrop-filter:blur(20px);
+      padding:16px 64px;
+      box-shadow:0 2px 40px rgba(0,0,0,.35);
+    }
+
+    .nav-logo {
+      font-family:'Cormorant Garamond', serif;
+      font-size:1.35rem; font-weight:600;
+      letter-spacing:.06em;
+      color:var(--white);
+    }
+    .nav-logo em { font-style:normal; color:var(--gold); }
+
+    .nav-links {
+      display:flex; gap:44px;
+    }
+    .nav-links a {
+      font-size:.72rem; font-weight:500;
+      letter-spacing:.18em; text-transform:uppercase;
+      color:rgba(255,255,255,.72);
+      position:relative;
+      transition:color .3s;
+    }
+    .nav-links a::after {
+      content:''; position:absolute; bottom:-5px; left:0;
+      width:0; height:1px;
+      background:var(--gold);
+      transition:width .35s var(--ease);
+    }
+    .nav-links a:hover { color:var(--gold); }
+    .nav-links a:hover::after { width:100%; }
+
+    .nav-cta {
+      font-size:.7rem; font-weight:600;
+      letter-spacing:.18em; text-transform:uppercase;
+      color:var(--navy);
+      background:var(--gold);
+      padding:11px 26px;
+      transition:background .3s, transform .3s;
+    }
+    .nav-cta:hover { background:var(--gold-bright); transform:translateY(-1px); }
+
+    /* Mobile toggle */
+    .nav-burger {
+      display:none; flex-direction:column; gap:6px;
+      width:28px; cursor:pointer;
+    }
+    .nav-burger span {
+      display:block; height:1.5px; background:var(--white);
+      transition:transform .35s var(--ease), opacity .35s;
+    }
+
+    /* ─── HERO ───────────────────────────────────────────── */
+    #hero {
+      height:100vh; min-height:680px;
+      position:relative; overflow:hidden;
+      background:var(--navy);
+      display:flex; align-items:center;
+    }
+
+    /* Ambient gradients */
+    .hero-glow {
+      position:absolute; inset:0; pointer-events:none;
+      background:
+        radial-gradient(ellipse 80% 60% at 65% 50%, rgba(201,168,76,.07) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 80% at 10% 90%, rgba(21,34,64,.8) 0%, transparent 60%),
+        linear-gradient(140deg, #0C1A3A 0%, #14223E 45%, #0D1E45 100%);
+    }
+
+    /* Vertical accent lines */
+    .hero-vline {
+      position:absolute; top:0; width:1px; height:100%;
+      background:var(--gold); opacity:.055; pointer-events:none;
+      transform:scaleY(0); transform-origin:top;
+      animation:vlineIn 1.8s var(--ease-out) .3s forwards;
+    }
+    .hero-vline:nth-child(1) { left:30%; animation-delay:.2s; }
+    .hero-vline:nth-child(2) { right:22%; animation-delay:.5s; opacity:.03; }
+    @keyframes vlineIn { to { transform:scaleY(1); } }
+
+    .hero-inner {
+      position:relative; z-index:2;
+      width:100%; max-width:1260px;
+      margin:0 auto; padding:0 64px;
+      display:grid;
+      grid-template-columns:1fr 280px;
+      gap:60px; align-items:center;
+    }
+
+    /* Left content */
+    .hero-eyebrow {
+      font-size:.68rem; font-weight:600;
+      letter-spacing:.3em; text-transform:uppercase;
+      color:var(--gold);
+      opacity:0; transform:translateY(16px);
+      animation:up .8s var(--ease-out) .7s forwards;
+    }
+
+    .hero-title {
+      font-family:'Cormorant Garamond', serif;
+      font-size:clamp(3.6rem,8vw,7.2rem);
+      font-weight:300; line-height:1.02;
+      letter-spacing:-.01em;
+      color:var(--white);
+      margin-top:20px;
+    }
+    .hero-title-line { display:block; overflow:hidden; }
+    .hero-title-inner {
+      display:block;
+      transform:translateY(115%);
+      animation:slideUp .95s var(--ease-out) forwards;
+    }
+    .hero-title-line:nth-child(1) .hero-title-inner { animation-delay:.85s; }
+    .hero-title-line:nth-child(2) .hero-title-inner { animation-delay:1.05s; }
+    .hero-title em { font-style:italic; color:var(--gold); }
+
+    .hero-rule {
+      width:56px; height:1px;
+      background:linear-gradient(to right, var(--gold), transparent);
+      margin:34px 0 26px;
+      opacity:0; animation:up .7s var(--ease-out) 1.3s forwards;
+    }
+
+    .hero-quote {
+      font-family:'Cormorant Garamond', serif;
+      font-size:1.2rem; font-style:italic; font-weight:400;
+      color:rgba(255,255,255,.55); line-height:1.75;
+      max-width:500px;
+      opacity:0; animation:up .7s var(--ease-out) 1.45s forwards;
+    }
+
+    .hero-btns {
+      display:flex; gap:20px; align-items:center; flex-wrap:wrap;
+      margin-top:50px;
+      opacity:0; animation:up .7s var(--ease-out) 1.6s forwards;
+    }
+
+    .btn-gold {
+      display:inline-block; position:relative; overflow:hidden;
+      font-size:.72rem; font-weight:600; letter-spacing:.18em;
+      text-transform:uppercase; color:var(--navy);
+      background:var(--gold); padding:16px 36px;
+      transition:transform .3s, box-shadow .3s;
+    }
+    .btn-gold::before {
+      content:''; position:absolute; inset:0;
+      background:var(--gold-bright);
+      transform:translateX(-101%);
+      transition:transform .45s var(--ease);
+    }
+    .btn-gold:hover::before { transform:translateX(0); }
+    .btn-gold:hover { transform:translateY(-2px); box-shadow:0 12px 30px rgba(201,168,76,.35); }
+    .btn-gold span { position:relative; z-index:1; }
+
+    .btn-ghost {
+      display:inline-flex; align-items:center; gap:9px;
+      font-size:.72rem; font-weight:500; letter-spacing:.18em;
+      text-transform:uppercase; color:rgba(255,255,255,.65);
+      transition:color .3s;
+    }
+    .btn-ghost svg { transition:transform .3s; }
+    .btn-ghost:hover { color:var(--gold); }
+    .btn-ghost:hover svg { transform:translateX(5px); }
+
+    /* Right: expertise panels */
+    .hero-panels {
+      display:flex; flex-direction:column; gap:14px;
+      opacity:0; animation:up .7s var(--ease-out) 1.8s forwards;
+    }
+    .hero-panel {
+      border:1px solid rgba(201,168,76,.18);
+      background:rgba(255,255,255,.03);
+      backdrop-filter:blur(10px);
+      padding:22px 26px;
+      position:relative; overflow:hidden;
+      cursor:default;
+      transition:background .4s, border-color .4s, transform .4s var(--ease);
+    }
+    .hero-panel::before {
+      content:''; position:absolute;
+      left:0; top:0; width:3px; height:100%;
+      background:var(--gold);
+      transform:scaleY(0); transform-origin:bottom;
+      transition:transform .4s var(--ease);
+    }
+    .hero-panel:hover {
+      background:rgba(201,168,76,.06);
+      border-color:rgba(201,168,76,.4);
+      transform:translateX(-6px);
+    }
+    .hero-panel:hover::before { transform:scaleY(1); }
+
+    .panel-num {
+      font-size:.6rem; font-weight:600; letter-spacing:.2em;
+      text-transform:uppercase; color:var(--gold);
+      margin-bottom:7px;
+    }
+    .panel-name {
+      font-family:'Cormorant Garamond', serif;
+      font-size:1.05rem; font-weight:500; line-height:1.3;
+      color:var(--white);
+    }
+
+    /* Scroll indicator */
+    .hero-scroll {
+      position:absolute; bottom:38px; left:50%;
+      transform:translateX(-50%);
+      display:flex; flex-direction:column; align-items:center; gap:10px;
+      opacity:0; animation:fadeIn .8s ease 2.2s forwards;
+    }
+    .hero-scroll-lbl {
+      font-size:.6rem; font-weight:500; letter-spacing:.28em;
+      text-transform:uppercase; color:rgba(255,255,255,.35);
+    }
+    .hero-scroll-line {
+      width:1px; height:52px;
+      background:linear-gradient(to bottom, var(--gold), transparent);
+      animation:pulse 2.2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,100%{ opacity:.35; transform:scaleY(1); }
+      50%    { opacity:1;   transform:scaleY(1.12); }
+    }
+
+    @keyframes up {
+      from { opacity:0; transform:translateY(22px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+    @keyframes slideUp {
+      from { transform:translateY(115%); }
+      to   { transform:translateY(0); }
+    }
+
+    /* ─── SECTIONS — shared ─────────────────────────────── */
+    .container {
+      max-width:1200px; margin:0 auto; padding:0 64px;
+    }
+
+    .eyebrow {
+      font-size:.68rem; font-weight:600; letter-spacing:.3em;
+      text-transform:uppercase; color:var(--gold);
+    }
+
+    .h2 {
+      font-family:'Cormorant Garamond', serif;
+      font-size:clamp(2.2rem,5vw,3.6rem);
+      font-weight:400; line-height:1.15;
+      color:var(--navy);
+      margin-top:14px;
+    }
+    .h2 em { font-style:italic; color:var(--gold-dim); }
+
+    .lead {
+      font-size:.98rem; font-weight:300; color:var(--ink-mid);
+      line-height:1.9; max-width:540px;
+    }
+
+    .gold-sep {
+      width:56px; height:1.5px;
+      background:linear-gradient(to right, var(--gold), transparent);
+      margin:22px 0 30px;
+    }
+
+    /* Reveal */
+    .rv {
+      opacity:0; transform:translateY(38px);
+      transition:opacity .85s var(--ease), transform .85s var(--ease-out);
+    }
+    .rv.in { opacity:1; transform:translateY(0); }
+    .rv.d1 { transition-delay:.1s; }
+    .rv.d2 { transition-delay:.2s; }
+    .rv.d3 { transition-delay:.3s; }
+    .rv.d4 { transition-delay:.4s; }
+    .rv.d5 { transition-delay:.55s; }
+
+    /* ─── ABOUT ──────────────────────────────────────────── */
+    #about {
+      padding:144px 0;
+      background:var(--cream);
+    }
+
+    .about-grid {
+      display:grid;
+      grid-template-columns:5fr 6fr;
+      gap:100px; align-items:center;
+    }
+
+    /* Photo */
+    .about-photo-wrap {
+      position:relative;
+    }
+    .about-photo-frame {
+      position:relative;
+      aspect-ratio:3/4; overflow:hidden;
+      background:var(--navy-light);
+    }
+    .about-photo-frame img {
+      width:100%; height:100%; object-fit:cover;
+      object-position:center top;
+      filter:grayscale(18%) contrast(1.05);
+      transition:filter .6s, transform .7s var(--ease);
+    }
+    .about-photo-frame:hover img {
+      filter:grayscale(0%) contrast(1);
+      transform:scale(1.03);
+    }
+    .about-photo-deco {
+      position:absolute;
+      top:28px; left:28px; right:-28px; bottom:-28px;
+      border:1.5px solid var(--gold); opacity:.38;
+      pointer-events:none;
+      transition:opacity .4s;
+    }
+    .about-photo-wrap:hover .about-photo-deco { opacity:.75; }
+    .about-photo-tag {
+      position:absolute; bottom:-18px; right:-18px;
+      background:var(--navy); color:var(--gold);
+      padding:18px 26px;
+      font-family:'Cormorant Garamond', serif;
+      font-size:1rem; font-style:italic;
+      letter-spacing:.05em;
+    }
+
+    /* Text */
+    .about-blockquote {
+      font-family:'Cormorant Garamond', serif;
+      font-size:1.65rem; font-style:italic; font-weight:400;
+      color:var(--navy); line-height:1.55;
+      padding-left:26px;
+      border-left:3px solid var(--gold);
+      margin:32px 0;
+    }
+
+    .about-body p {
+      font-size:.97rem; font-weight:300; color:var(--ink-mid);
+      line-height:1.95; margin-bottom:18px;
+    }
+
+    .about-stats {
+      display:flex; gap:52px; flex-wrap:wrap;
+      padding-top:40px; margin-top:40px;
+      border-top:1px solid var(--border-gold);
+    }
+    .stat-num {
+      font-family:'Cormorant Garamond', serif;
+      font-size:2.9rem; font-weight:600; color:var(--navy);
+      line-height:1;
+    }
+    .stat-num small { color:var(--gold); font-size:2rem; }
+    .stat-lbl {
+      font-size:.7rem; font-weight:500; letter-spacing:.1em;
+      text-transform:uppercase; color:var(--ink-soft);
+      margin-top:6px;
+    }
+
+    /* ─── EXPERTISE (dark) ──────────────────────────────── */
+    #expertise {
+      padding:144px 0;
+      background:var(--navy);
+      position:relative; overflow:hidden;
+    }
+    #expertise::before {
+      content:''; position:absolute; top:0; left:0;
+      width:100%; height:1px;
+      background:linear-gradient(to right, transparent, var(--gold), transparent);
+      opacity:.22;
+    }
+    .expertise-bg-word {
+      position:absolute; top:50%; left:50%;
+      transform:translate(-50%,-50%);
+      font-family:'Cormorant Garamond', serif;
+      font-size:20vw; font-weight:700; line-height:1;
+      color:rgba(255,255,255,.018);
+      white-space:nowrap; pointer-events:none; user-select:none;
+    }
+
+    .expertise-head { margin-bottom:84px; }
+    .expertise-head .h2 { color:var(--white); }
+    .expertise-head .lead { color:rgba(255,255,255,.5); }
+    .expertise-head .eyebrow { color:rgba(201,168,76,.8); }
+
+    .exp-grid {
+      display:grid; grid-template-columns:repeat(3,1fr);
+      gap:2px;
+    }
+
+    .exp-card {
+      background:rgba(255,255,255,.03);
+      border:1px solid rgba(201,168,76,.1);
+      padding:58px 46px;
+      position:relative; overflow:hidden;
+      cursor:default;
+      transition:background .45s, transform .45s var(--ease), border-color .45s;
+    }
+    .exp-card::before {
+      content:''; position:absolute; inset:0;
+      background:linear-gradient(135deg, rgba(201,168,76,.07), transparent);
+      opacity:0; transition:opacity .45s;
+    }
+    .exp-card::after {
+      content:''; position:absolute; bottom:0; left:0;
+      width:0; height:2px; background:var(--gold);
+      transition:width .55s var(--ease);
+    }
+    .exp-card:hover::before { opacity:1; }
+    .exp-card:hover::after  { width:100%; }
+    .exp-card:hover {
+      background:rgba(201,168,76,.045);
+      border-color:rgba(201,168,76,.28);
+      transform:translateY(-5px);
+    }
+
+    .exp-n {
+      position:absolute; top:22px; right:22px;
+      font-family:'Cormorant Garamond', serif;
+      font-size:5.5rem; font-weight:700;
+      color:rgba(201,168,76,.07); line-height:1;
+      transition:color .4s;
+    }
+    .exp-card:hover .exp-n { color:rgba(201,168,76,.13); }
+
+    .exp-icon {
+      width:54px; height:54px;
+      border:1px solid rgba(201,168,76,.28);
+      display:flex; align-items:center; justify-content:center;
+      margin-bottom:34px;
+      transition:border-color .4s, background .4s;
+    }
+    .exp-card:hover .exp-icon {
+      border-color:var(--gold);
+      background:rgba(201,168,76,.1);
+    }
+    .exp-icon svg { width:22px; height:22px; stroke:var(--gold); fill:none; }
+
+    .exp-label {
+      font-size:.62rem; font-weight:600; letter-spacing:.24em;
+      text-transform:uppercase; color:var(--gold);
+      margin-bottom:12px;
+    }
+    .exp-title {
+      font-family:'Cormorant Garamond', serif;
+      font-size:1.6rem; font-weight:400; line-height:1.22;
+      color:var(--white); margin-bottom:18px;
+    }
+    .exp-desc {
+      font-size:.88rem; font-weight:300; color:rgba(255,255,255,.48);
+      line-height:1.85;
+    }
+    .exp-items {
+      margin-top:28px; padding-top:22px;
+      border-top:1px solid rgba(201,168,76,.1);
+      display:flex; flex-direction:column; gap:9px;
+    }
+    .exp-item {
+      display:flex; align-items:center; gap:12px;
+      font-size:.8rem; font-weight:300; color:rgba(255,255,255,.38);
+      transition:color .35s;
+    }
+    .exp-item::before {
+      content:''; flex-shrink:0;
+      width:4px; height:4px; border-radius:50%;
+      background:var(--gold); opacity:.5;
+    }
+    .exp-card:hover .exp-item { color:rgba(255,255,255,.6); }
+
+    /* ─── BOOK ───────────────────────────────────────────── */
+    #book {
+      padding:144px 0;
+      background:var(--cream);
+    }
+
+    .book-grid {
+      display:grid; grid-template-columns:auto 1fr;
+      gap:90px; align-items:center;
+    }
+
+    /* Book cover illustration */
+    .book-cover {
+      width:250px; flex-shrink:0;
+      perspective:800px;
+    }
+    .book-cover-inner {
+      background:var(--navy);
+      aspect-ratio:2/3;
+      padding:38px 30px;
+      display:flex; flex-direction:column;
+      justify-content:space-between;
+      position:relative;
+      box-shadow:
+        10px 10px 0 var(--gold-dim),
+        0 30px 60px rgba(12,26,58,.35);
+      transform:rotateY(-3deg);
+      transition:transform .6s var(--ease), box-shadow .6s var(--ease);
+    }
+    .book-cover-inner:hover {
+      transform:rotateY(0deg) translateY(-8px);
+      box-shadow:
+        14px 18px 0 var(--gold-dim),
+        0 40px 80px rgba(12,26,58,.4);
+    }
+    .book-cover-line {
+      width:40px; height:2px;
+      background:var(--gold);
+    }
+    .book-cover-title {
+      font-family:'Cormorant Garamond', serif;
+      font-size:1.3rem; font-weight:600; line-height:1.3;
+      color:var(--white);
+    }
+    .book-cover-pub {
+      font-size:.7rem; font-weight:300;
+      color:rgba(255,255,255,.45);
+      margin-top:7px; letter-spacing:.05em;
+    }
+    .book-cover-author {
+      font-size:.72rem; font-weight:500; letter-spacing:.16em;
+      text-transform:uppercase; color:var(--gold);
+    }
+
+    /* Book content */
+    .book-badge {
+      display:inline-block;
+      font-size:.65rem; font-weight:700; letter-spacing:.18em;
+      text-transform:uppercase;
+      color:var(--navy); background:var(--gold-pale);
+      border:1px solid var(--gold);
+      padding:5px 16px; margin-bottom:26px;
+    }
+
+    .book-desc p {
+      font-size:.97rem; font-weight:300; color:var(--ink-mid);
+      line-height:1.95; margin-bottom:18px;
+    }
+
+    .book-actions {
+      display:flex; gap:18px; align-items:center;
+      flex-wrap:wrap; margin-top:42px;
+    }
+
+    .btn-navy {
+      display:inline-flex; align-items:center; gap:8px;
+      font-size:.72rem; font-weight:600; letter-spacing:.16em;
+      text-transform:uppercase; color:var(--white);
+      background:var(--navy);
+      border:1.5px solid var(--navy);
+      padding:15px 30px;
+      transition:background .35s, color .35s, transform .35s;
+    }
+    .btn-navy:hover {
+      background:transparent; color:var(--navy);
+    }
+    .btn-navy:hover { transform:translateY(-2px); }
+
+    /* ─── PUBLICATIONS ───────────────────────────────────── */
+    #publications {
+      padding:144px 0;
+      background:var(--white);
+    }
+
+    .pub-head {
+      display:flex; justify-content:space-between;
+      align-items:flex-end; gap:40px;
+      margin-bottom:64px; flex-wrap:wrap;
+    }
+
+    /* Tabs */
+    .pub-tabs {
+      display:flex;
+      border-bottom:1px solid var(--border-gray);
+      margin-bottom:48px;
+    }
+    .pub-tab {
+      font-size:.72rem; font-weight:500; letter-spacing:.12em;
+      text-transform:uppercase; color:var(--ink-soft);
+      padding:14px 30px;
+      border-bottom:2px solid transparent; margin-bottom:-1px;
+      transition:color .3s, border-color .3s;
+    }
+    .pub-tab.on { color:var(--navy); border-bottom-color:var(--gold); }
+    .pub-tab:hover:not(.on) { color:var(--navy); }
+
+    .pub-panel { display:none; }
+    .pub-panel.on { display:block; }
+
+    /* Items */
+    .pub-list li {
+      display:grid; grid-template-columns:64px 1fr auto;
+      gap:26px; align-items:start;
+      padding:28px 0;
+      border-bottom:1px solid var(--border-gray);
+      transition:padding-left .35s var(--ease);
+    }
+    .pub-list li:hover { padding-left:10px; }
+
+    .pub-yr {
+      font-family:'Cormorant Garamond', serif;
+      font-size:.85rem; font-weight:600; color:var(--gold-dim);
+      letter-spacing:.04em; padding-top:3px;
+    }
+    .pub-title-t {
+      font-family:'Cormorant Garamond', serif;
+      font-size:1.1rem; font-weight:500; color:var(--navy);
+      line-height:1.45; margin-bottom:5px;
+    }
+    .pub-meta-t {
+      font-size:.78rem; color:var(--ink-soft); font-weight:400;
+    }
+    .pub-badge {
+      font-size:.62rem; font-weight:700; letter-spacing:.14em;
+      text-transform:uppercase; color:var(--gold-dim);
+      background:var(--gold-pale); border:1px solid rgba(201,168,76,.3);
+      padding:4px 12px; white-space:nowrap; align-self:start;
+      margin-top:2px;
+    }
+
+    /* ─── CONTACT ─────────────────────────────────────────── */
+    #contact {
+      padding:144px 0;
+      background:var(--navy);
+      position:relative; overflow:hidden;
+    }
+    #contact::before {
+      content:''; position:absolute; inset:0; pointer-events:none;
+      background:
+        radial-gradient(ellipse 70% 50% at 85% 15%, rgba(201,168,76,.06), transparent 55%),
+        radial-gradient(ellipse 60% 60% at 15% 85%, rgba(201,168,76,.04), transparent 55%);
+    }
+
+    .contact-grid {
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:100px; align-items:start;
+    }
+
+    .contact-left .h2 { color:var(--white); }
+    .contact-left .lead { color:rgba(255,255,255,.48); }
+    .contact-left .eyebrow { color:rgba(201,168,76,.8); }
+    .contact-left .gold-sep { background:linear-gradient(to right, var(--gold), transparent); }
+
+    .c-infos { display:flex; flex-direction:column; gap:30px; margin-top:46px; }
+
+    .c-info {
+      display:flex; gap:20px; align-items:flex-start;
+      transition:padding-left .35s var(--ease);
+    }
+    .c-info:hover { padding-left:6px; }
+
+    .c-icon {
+      width:46px; height:46px; flex-shrink:0;
+      border:1px solid rgba(201,168,76,.25);
+      display:flex; align-items:center; justify-content:center;
+      transition:border-color .35s, background .35s;
+    }
+    .c-info:hover .c-icon {
+      border-color:var(--gold); background:rgba(201,168,76,.1);
+    }
+    .c-icon svg { width:18px; height:18px; }
+
+    .c-lbl {
+      font-size:.65rem; font-weight:600; letter-spacing:.2em;
+      text-transform:uppercase; color:var(--gold); margin-bottom:4px;
+    }
+    .c-val {
+      font-size:.97rem; font-weight:300;
+      color:rgba(255,255,255,.7);
+    }
+    .c-val a { transition:color .3s; }
+    .c-val a:hover { color:var(--gold); }
+
+    .c-socials { display:flex; gap:14px; margin-top:42px; }
+    .c-soc {
+      width:46px; height:46px;
+      border:1px solid rgba(201,168,76,.22);
+      display:flex; align-items:center; justify-content:center;
+      transition:border-color .35s, background .35s, transform .35s;
+    }
+    .c-soc:hover {
+      border-color:var(--gold); background:rgba(201,168,76,.1);
+      transform:translateY(-4px);
+    }
+    .c-soc svg { width:17px; height:17px; }
+
+    /* Form */
+    .c-form { display:flex; flex-direction:column; gap:18px; }
+    .f-group { position:relative; }
+    .f-group input,
+    .f-group textarea {
+      width:100%;
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(201,168,76,.14);
+      padding:18px 20px;
+      font-family:'Jost', sans-serif;
+      font-size:.9rem; font-weight:300;
+      color:var(--white); outline:none;
+      -webkit-appearance:none;
+      transition:border-color .35s, background .35s;
+    }
+    .f-group input:focus,
+    .f-group textarea:focus {
+      border-color:rgba(201,168,76,.55);
+      background:rgba(201,168,76,.04);
+    }
+    .f-group input::placeholder,
+    .f-group textarea::placeholder {
+      color:rgba(255,255,255,.22); font-weight:300;
+    }
+    .f-group textarea { resize:none; height:130px; }
+
+    .f-submit {
+      align-self:flex-start;
+      font-size:.72rem; font-weight:600; letter-spacing:.18em;
+      text-transform:uppercase; color:var(--navy);
+      background:var(--gold); padding:17px 40px;
+      transition:background .35s, transform .35s, box-shadow .35s;
+    }
+    .f-submit:hover {
+      background:var(--gold-bright);
+      transform:translateY(-2px);
+      box-shadow:0 10px 28px rgba(201,168,76,.3);
+    }
+    .f-submit.sent {
+      background:#48A999; color:var(--white);
+    }
+
+    /* ─── FOOTER ─────────────────────────────────────────── */
+    footer {
+      background:#070D1C;
+      border-top:1px solid rgba(201,168,76,.1);
+      padding:36px 0;
+    }
+    .foot-inner {
+      display:flex; justify-content:space-between;
+      align-items:center; gap:24px; flex-wrap:wrap;
+    }
+    .foot-logo {
+      font-family:'Cormorant Garamond', serif;
+      font-size:1.1rem; font-weight:600; color:var(--white);
+      letter-spacing:.06em;
+    }
+    .foot-logo em { font-style:normal; color:var(--gold); }
+    .foot-copy {
+      font-size:.72rem; font-weight:300;
+      color:rgba(255,255,255,.28);
+    }
+    .foot-links {
+      display:flex; gap:32px;
+    }
+    .foot-links a {
+      font-size:.72rem; color:rgba(255,255,255,.32);
+      transition:color .3s;
+    }
+    .foot-links a:hover { color:var(--gold); }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────── */
+    @media (max-width:1100px) {
+      .hero-inner { grid-template-columns:1fr; }
+      .hero-panels { display:none; }
+      .exp-grid { grid-template-columns:1fr; }
+      .about-grid,
+      .book-grid,
+      .contact-grid { grid-template-columns:1fr; gap:56px; }
+      .book-grid { grid-template-columns:auto 1fr; }
+      .pub-head { flex-direction:column; align-items:flex-start; }
+    }
+
+    @media (max-width:768px) {
+      #nav { padding:20px 24px; }
+      #nav.solid { padding:15px 24px; }
+      .nav-links, .nav-cta { display:none; }
+      .nav-burger { display:flex; }
+      .container { padding:0 24px; }
+      .hero-inner { padding:0 24px; }
+      #about, #expertise, #book, #publications, #contact { padding:88px 0; }
+      .about-stats { gap:32px; }
+      .book-grid { grid-template-columns:1fr; }
+      .book-cover { width:180px; }
+      .pub-list li { grid-template-columns:1fr; gap:8px; }
+      .foot-inner { flex-direction:column; text-align:center; }
+      body { cursor:auto; }
+      #cur-dot, #cur-ring { display:none; }
+    }
+
+    /* Mobile nav drawer */
+    #nav-drawer {
+      position:fixed; inset:0;
+      background:var(--navy);
+      z-index:700;
+      display:flex; flex-direction:column;
+      align-items:center; justify-content:center; gap:36px;
+      opacity:0; visibility:hidden;
+      transition:opacity .4s var(--ease), visibility .4s;
+    }
+    #nav-drawer.open { opacity:1; visibility:visible; }
+    #nav-drawer a {
+      font-family:'Cormorant Garamond', serif;
+      font-size:2.2rem; font-weight:400; font-style:italic;
+      color:rgba(255,255,255,.75);
+      transition:color .3s;
+    }
+    #nav-drawer a:hover { color:var(--gold); }
+  </style>
+</head>
+<body>
+
+  <!-- ── LOADER ───────────────────────────────────────────── -->
+  <div id="loader">
+    <div class="loader-name">Patrick Mistretta</div>
+    <div class="loader-bar"></div>
+    <div class="loader-sub">Docteur en Droit</div>
+  </div>
+
+  <!-- ── CURSOR ───────────────────────────────────────────── -->
+  <div id="cur-dot"></div>
+  <div id="cur-ring"></div>
+
+  <!-- ── MOBILE DRAWER ────────────────────────────────────── -->
+  <div id="nav-drawer">
+    <a href="#about"        onclick="closeDrawer()">À propos</a>
+    <a href="#expertise"    onclick="closeDrawer()">Expertise</a>
+    <a href="#book"         onclick="closeDrawer()">Publication</a>
+    <a href="#publications" onclick="closeDrawer()">Travaux</a>
+    <a href="#contact"      onclick="closeDrawer()">Contact</a>
+  </div>
+
+  <!-- ── NAV ──────────────────────────────────────────────── -->
+  <nav id="nav">
+    <a href="#" class="nav-logo">Patrick <em>Mistretta</em></a>
+    <ul class="nav-links">
+      <li><a href="#about">À propos</a></li>
+      <li><a href="#expertise">Expertise</a></li>
+      <li><a href="#book">Publication</a></li>
+      <li><a href="#publications">Travaux</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="mailto:contact@patrickmistretta.fr" class="nav-cta">Prendre contact</a>
+    <button class="nav-burger" id="burger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ── HERO ─────────────────────────────────────────────── -->
+  <section id="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-vline"></div>
+    <div class="hero-vline"></div>
+
+    <div class="hero-inner">
+      <div class="hero-left">
+        <p class="hero-eyebrow">Docteur en Droit · Expert Juridique</p>
+        <h1 class="hero-title">
+          <span class="hero-title-line">
+            <span class="hero-title-inner">Patrick</span>
+          </span>
+          <span class="hero-title-line">
+            <span class="hero-title-inner"><em>Mistretta</em></span>
+          </span>
+        </h1>
+        <div class="hero-rule"></div>
+        <p class="hero-quote">
+          « Il y a quelque chose d'infini<br>dans les passions humaines. »
+        </p>
+        <div class="hero-btns">
+          <a href="#expertise" class="btn-gold"><span>Découvrir l'expertise</span></a>
+          <a href="#book" class="btn-ghost">
+            Mon ouvrage
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-panels">
+        <div class="hero-panel">
+          <div class="panel-num">Domaine 01</div>
+          <div class="panel-name">Droit Pénal<br>Médical</div>
+        </div>
+        <div class="hero-panel">
+          <div class="panel-num">Domaine 02</div>
+          <div class="panel-name">Droit Pénal<br>Général</div>
+        </div>
+        <div class="hero-panel">
+          <div class="panel-num">Domaine 03</div>
+          <div class="panel-name">Droit<br>Médical</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-scroll">
+      <span class="hero-scroll-lbl">Défiler</span>
+      <div class="hero-scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ── ABOUT ─────────────────────────────────────────────── -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+
+        <div class="about-photo-wrap rv">
+          <div class="about-photo-frame">
+            <img
+              src="https://patrickmistretta.fr/images/patrick.png"
+              alt="Patrick Mistretta"
+              onerror="this.style.display='none'"
+            />
+          </div>
+          <div class="about-photo-deco"></div>
+          <div class="about-photo-tag">Droit &amp; Humanité</div>
+        </div>
+
+        <div>
+          <p class="eyebrow rv">À propos</p>
+          <h2 class="h2 rv d1">Une expertise au cœur<br>de <em>l'humain</em></h2>
+          <blockquote class="about-blockquote rv d2">
+            « Il y a quelque chose d'infini dans les passions humaines. »
+          </blockquote>
+          <div class="about-body rv d3">
+            <p>
+              Patrick Mistretta est un spécialiste reconnu en droit pénal et en droit médical,
+              dont les travaux témoignent d'une réflexion approfondie sur les croisements
+              entre la responsabilité pénale et les enjeux médicaux contemporains.
+            </p>
+            <p>
+              Auteur d'une œuvre scientifique dense et engagée, il contribue à l'évolution
+              du droit pénal médical à travers ses publications, études et sa participation
+              active aux colloques nationaux et internationaux.
+            </p>
+          </div>
+          <div class="about-stats rv d4">
+            <div>
+              <div class="stat-num">3<small>+</small></div>
+              <div class="stat-lbl">Domaines d'expertise</div>
+            </div>
+            <div>
+              <div class="stat-num">1</div>
+              <div class="stat-lbl">Ouvrage publié</div>
+            </div>
+            <div>
+              <div class="stat-num" style="font-size:2.5rem">∞</div>
+              <div class="stat-lbl">Engagement</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── EXPERTISE ─────────────────────────────────────────── -->
+  <section id="expertise">
+    <div class="expertise-bg-word">DROIT</div>
+    <div class="container">
+      <div class="expertise-head">
+        <p class="eyebrow rv">Domaines d'expertise</p>
+        <h2 class="h2 rv d1">Trois piliers d'une<br><em>même passion</em></h2>
+        <p class="lead rv d2" style="color:rgba(255,255,255,.5);margin-top:16px">
+          Une approche rigoureuse et engagée, au carrefour du droit pénal et des sciences médicales.
+        </p>
+      </div>
+
+      <div class="exp-grid">
+
+        <!-- Droit Pénal Médical -->
+        <div class="exp-card rv">
+          <div class="exp-n">01</div>
+          <div class="exp-icon">
+            <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <div class="exp-label">Domaine principal</div>
+          <h3 class="exp-title">Droit Pénal<br>Médical</h3>
+          <p class="exp-desc">
+            Discipline au carrefour du droit pénal et de la médecine — responsabilité pénale
+            des professionnels de santé, infractions spécifiques et protection des patients.
+          </p>
+          <div class="exp-items">
+            <div class="exp-item">Publications principales</div>
+            <div class="exp-item">Notes doctrinales</div>
+            <div class="exp-item">Études spécialisées</div>
+            <div class="exp-item">Colloques</div>
+          </div>
+        </div>
+
+        <!-- Droit Pénal -->
+        <div class="exp-card rv d1">
+          <div class="exp-n">02</div>
+          <div class="exp-icon">
+            <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 3 21 3 21 8"/>
+              <line x1="4" y1="20" x2="21" y2="3"/>
+              <polyline points="21 16 21 21 16 21"/>
+              <line x1="15" y1="15" x2="21" y2="21"/>
+            </svg>
+          </div>
+          <div class="exp-label">Domaine général</div>
+          <h3 class="exp-title">Droit Pénal<br>Général</h3>
+          <p class="exp-desc">
+            Analyse approfondie du droit pénal dans ses dimensions substantielles et
+            procédurales — infractions, mécanismes de responsabilité et politique criminelle.
+          </p>
+          <div class="exp-items">
+            <div class="exp-item">Publications principales</div>
+            <div class="exp-item">Notes doctrinales</div>
+            <div class="exp-item">Études spécialisées</div>
+            <div class="exp-item">Colloques</div>
+          </div>
+        </div>
+
+        <!-- Droit Médical -->
+        <div class="exp-card rv d2">
+          <div class="exp-n">03</div>
+          <div class="exp-icon">
+            <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <line x1="12" y1="8" x2="12" y2="16"/>
+              <line x1="8"  y1="12" x2="16" y2="12"/>
+            </svg>
+          </div>
+          <div class="exp-label">Domaine spécialisé</div>
+          <h3 class="exp-title">Droit<br>Médical</h3>
+          <p class="exp-desc">
+            Encadrement juridique des activités médicales — droits des patients,
+            déontologie, secret médical et institutions de santé à l'ère numérique.
+          </p>
+          <div class="exp-items">
+            <div class="exp-item">Publications principales</div>
+            <div class="exp-item">Notes doctrinales</div>
+            <div class="exp-item">Études spécialisées</div>
+            <div class="exp-item">Colloques</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── BOOK ───────────────────────────────────────────────── -->
+  <section id="book">
+    <div class="container">
+      <div class="book-grid">
+
+        <div class="rv">
+          <div class="book-cover">
+            <div class="book-cover-inner">
+              <div><div class="book-cover-line"></div></div>
+              <div>
+                <div class="book-cover-title">Droit Pénal<br>Médical</div>
+                <div class="book-cover-pub">Éditions LGDJ</div>
+              </div>
+              <div class="book-cover-author">Patrick Mistretta</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="book-badge rv">Ouvrage de référence</div>
+          <h2 class="h2 rv d1">Droit Pénal<br><em>Médical</em></h2>
+          <div class="gold-sep rv d2"></div>
+          <div class="book-desc rv d3">
+            <p>
+              Ouvrage de référence consacré à l'étude systématique du droit pénal appliqué au
+              champ médical. Ce travail pionnier explore la responsabilité pénale des
+              professionnels de santé, les infractions spécifiques au secteur médical et les
+              mécanismes de protection des patients.
+            </p>
+            <p>
+              Publié aux prestigieuses éditions LGDJ, cet ouvrage s'impose comme une
+              contribution majeure à la doctrine juridique française, disponible en résumé
+              en français et en anglais.
+            </p>
+          </div>
+          <div class="book-actions rv d4">
+            <a href="https://www.lgdj.fr" target="_blank" rel="noopener" class="btn-gold">
+              <span>Acquérir l'ouvrage</span>
+            </a>
+            <a href="#" class="btn-navy">
+              Résumé FR / EN
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PUBLICATIONS ────────────────────────────────────────── -->
+  <section id="publications">
+    <div class="container">
+      <div class="pub-head">
+        <div>
+          <p class="eyebrow rv">Travaux scientifiques</p>
+          <h2 class="h2 rv d1">Publications &amp;<br><em>Contributions</em></h2>
+        </div>
+        <p class="lead rv d2" style="text-align:right; max-width:340px">
+          Une production scientifique engagée, au service du droit et de la connaissance.
+        </p>
+      </div>
+
+      <!-- Tabs -->
+      <div class="pub-tabs rv">
+        <button class="pub-tab on" data-target="pm">Droit Pénal Médical</button>
+        <button class="pub-tab"    data-target="pg">Droit Pénal</button>
+        <button class="pub-tab"    data-target="dm">Droit Médical</button>
+      </div>
+
+      <!-- Panel: Droit Pénal Médical -->
+      <div class="pub-panel on" id="pn-pm">
+        <ul class="pub-list">
+          <li class="rv">
+            <div class="pub-yr">2024</div>
+            <div>
+              <div class="pub-title-t">La responsabilité pénale du médecin face aux innovations thérapeutiques</div>
+              <div class="pub-meta-t">Revue de droit pénal médical · Publication principale</div>
+            </div>
+            <div class="pub-badge">Publication</div>
+          </li>
+          <li class="rv d1">
+            <div class="pub-yr">2023</div>
+            <div>
+              <div class="pub-title-t">Consentement éclairé et droit pénal : enjeux contemporains</div>
+              <div class="pub-meta-t">Colloque international · Paris</div>
+            </div>
+            <div class="pub-badge">Colloque</div>
+          </li>
+          <li class="rv d2">
+            <div class="pub-yr">2022</div>
+            <div>
+              <div class="pub-title-t">Note sous Cass. crim. — La faute médicale pénalement caractérisée</div>
+              <div class="pub-meta-t">Revue pénale française</div>
+            </div>
+            <div class="pub-badge">Note</div>
+          </li>
+          <li class="rv d3">
+            <div class="pub-yr">2021</div>
+            <div>
+              <div class="pub-title-t">Étude comparative : responsabilité pénale médicale en Europe</div>
+              <div class="pub-meta-t">Institut européen de droit pénal</div>
+            </div>
+            <div class="pub-badge">Étude</div>
+          </li>
+          <li class="rv d4">
+            <div class="pub-yr">2020</div>
+            <div>
+              <div class="pub-title-t">L'erreur médicale à l'épreuve du droit pénal</div>
+              <div class="pub-meta-t">Dalloz Actualité · Note doctrinale</div>
+            </div>
+            <div class="pub-badge">Note</div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Panel: Droit Pénal -->
+      <div class="pub-panel" id="pn-pg">
+        <ul class="pub-list">
+          <li class="rv">
+            <div class="pub-yr">2024</div>
+            <div>
+              <div class="pub-title-t">Les mutations du droit pénal contemporain</div>
+              <div class="pub-meta-t">Revue de science criminelle · Publication principale</div>
+            </div>
+            <div class="pub-badge">Publication</div>
+          </li>
+          <li class="rv d1">
+            <div class="pub-yr">2023</div>
+            <div>
+              <div class="pub-title-t">Culpabilité et éléments constitutifs de l'infraction</div>
+              <div class="pub-meta-t">Études doctrinales · Recueil Dalloz</div>
+            </div>
+            <div class="pub-badge">Étude</div>
+          </li>
+          <li class="rv d2">
+            <div class="pub-yr">2022</div>
+            <div>
+              <div class="pub-title-t">Note sous Cass. crim. — La causalité en droit pénal</div>
+              <div class="pub-meta-t">Droit pénal · LexisNexis</div>
+            </div>
+            <div class="pub-badge">Note</div>
+          </li>
+          <li class="rv d3">
+            <div class="pub-yr">2021</div>
+            <div>
+              <div class="pub-title-t">Politique criminelle et libertés fondamentales</div>
+              <div class="pub-meta-t">Colloque national · Faculté de droit de Lyon</div>
+            </div>
+            <div class="pub-badge">Colloque</div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Panel: Droit Médical -->
+      <div class="pub-panel" id="pn-dm">
+        <ul class="pub-list">
+          <li class="rv">
+            <div class="pub-yr">2024</div>
+            <div>
+              <div class="pub-title-t">Droits des patients et déontologie médicale</div>
+              <div class="pub-meta-t">Revue de droit sanitaire et social</div>
+            </div>
+            <div class="pub-badge">Publication</div>
+          </li>
+          <li class="rv d1">
+            <div class="pub-yr">2023</div>
+            <div>
+              <div class="pub-title-t">Le secret médical à l'ère numérique</div>
+              <div class="pub-meta-t">Colloque · Faculté de droit</div>
+            </div>
+            <div class="pub-badge">Colloque</div>
+          </li>
+          <li class="rv d2">
+            <div class="pub-yr">2022</div>
+            <div>
+              <div class="pub-title-t">Responsabilité civile et pénale du praticien hospitalier</div>
+              <div class="pub-meta-t">Gazette du Palais</div>
+            </div>
+            <div class="pub-badge">Étude</div>
+          </li>
+          <li class="rv d3">
+            <div class="pub-yr">2021</div>
+            <div>
+              <div class="pub-title-t">Note sous CE — La responsabilité de l'hôpital public</div>
+              <div class="pub-meta-t">AJDA · Actualité juridique droit administratif</div>
+            </div>
+            <div class="pub-badge">Note</div>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── CONTACT ───────────────────────────────────────────── -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-grid">
+
+        <div class="contact-left">
+          <p class="eyebrow rv">Contact</p>
+          <h2 class="h2 rv d1">Entrons en<br><em>conversation</em></h2>
+          <div class="gold-sep rv d2"></div>
+          <p class="lead rv d3">
+            Pour toute question relative à mes travaux, publications ou collaborations académiques.
+          </p>
+
+          <div class="c-infos rv d4">
+            <div class="c-info">
+              <div class="c-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round">
+                  <rect x="3" y="5" width="18" height="14" rx="2"/>
+                  <polyline points="3,5 12,13 21,5"/>
+                </svg>
+              </div>
+              <div>
+                <div class="c-lbl">Email</div>
+                <div class="c-val">
+                  <a href="mailto:contact@patrickmistretta.fr">contact@patrickmistretta.fr</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="c-info">
+              <div class="c-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round">
+                  <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/>
+                  <rect x="2" y="9" width="4" height="12"/>
+                  <circle cx="4" cy="4" r="2"/>
+                </svg>
+              </div>
+              <div>
+                <div class="c-lbl">LinkedIn</div>
+                <div class="c-val">
+                  <a href="https://www.linkedin.com/in/patrick-mistretta" target="_blank" rel="noopener">Patrick Mistretta</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="c-info">
+              <div class="c-icon">
+                <svg viewBox="0 0 24 24" fill="var(--gold)" stroke="none">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="c-lbl">X (Twitter)</div>
+                <div class="c-val">
+                  <a href="https://twitter.com/patrickmistret3" target="_blank" rel="noopener">@patrickmistret3</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="c-socials rv d5">
+            <a href="https://www.linkedin.com/in/patrick-mistretta" class="c-soc" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="rgba(255,255,255,.6)" stroke="none">
+                <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/>
+                <circle cx="4" cy="4" r="2"/>
+              </svg>
+            </a>
+            <a href="https://twitter.com/patrickmistret3" class="c-soc" target="_blank" rel="noopener" aria-label="X Twitter">
+              <svg viewBox="0 0 24 24" fill="rgba(255,255,255,.6)" stroke="none">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+            </a>
+            <a href="mailto:contact@patrickmistretta.fr" class="c-soc" aria-label="Email">
+              <svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.5" stroke-linecap="round">
+                <rect x="3" y="5" width="18" height="14" rx="2"/>
+                <polyline points="3,5 12,13 21,5"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="rv d2">
+          <form class="c-form" id="cform">
+            <div class="f-group">
+              <input type="text" placeholder="Votre nom" required>
+            </div>
+            <div class="f-group">
+              <input type="email" placeholder="Votre adresse email" required>
+            </div>
+            <div class="f-group">
+              <input type="text" placeholder="Objet">
+            </div>
+            <div class="f-group">
+              <textarea placeholder="Votre message…"></textarea>
+            </div>
+            <button type="submit" class="f-submit" id="fsub">Envoyer le message</button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ────────────────────────────────────────────── -->
+  <footer>
+    <div class="container">
+      <div class="foot-inner">
+        <div class="foot-logo">Patrick <em>Mistretta</em></div>
+        <div class="foot-copy">© 2026 Patrick Mistretta — Tous droits réservés</div>
+        <div class="foot-links">
+          <a href="mailto:contact@patrickmistretta.fr">Contact</a>
+          <a href="https://twitter.com/patrickmistret3" target="_blank" rel="noopener">Twitter</a>
+          <a href="https://www.linkedin.com/in/patrick-mistretta" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── SCRIPTS ───────────────────────────────────────────── -->
+  <script>
+    /* ── Loader ── */
+    window.addEventListener('load', () => {
+      setTimeout(() => document.getElementById('loader').classList.add('out'), 1900);
+    });
+
+    /* ── Custom cursor ── */
+    const dot  = document.getElementById('cur-dot');
+    const ring = document.getElementById('cur-ring');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      dot.style.transform = `translate(${mx - 5}px,${my - 5}px)`;
+    });
+
+    (function rafRing() {
+      rx += (mx - rx) * .13;
+      ry += (my - ry) * .13;
+      ring.style.transform = `translate(${rx - 19}px,${ry - 19}px)`;
+      requestAnimationFrame(rafRing);
+    })();
+
+    document.querySelectorAll('a,button,.exp-card,.hero-panel').forEach(el => {
+      el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+      el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+    });
+
+    /* ── Nav ── */
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('solid', window.scrollY > 60);
+    }, { passive: true });
+
+    /* ── Mobile drawer ── */
+    const burger = document.getElementById('burger');
+    const drawer = document.getElementById('nav-drawer');
+    let drawerOpen = false;
+
+    burger.addEventListener('click', () => {
+      drawerOpen = !drawerOpen;
+      drawer.classList.toggle('open', drawerOpen);
+    });
+    function closeDrawer() {
+      drawerOpen = false;
+      drawer.classList.remove('open');
+    }
+
+    /* ── Reveal on scroll ── */
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+    }, { threshold: 0.1, rootMargin: '0px 0px -56px 0px' });
+
+    document.querySelectorAll('.rv').forEach(el => obs.observe(el));
+
+    /* ── Publication tabs ── */
+    document.querySelectorAll('.pub-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const t = tab.dataset.target;
+        document.querySelectorAll('.pub-tab').forEach(x => x.classList.remove('on'));
+        document.querySelectorAll('.pub-panel').forEach(x => x.classList.remove('on'));
+        tab.classList.add('on');
+        const panel = document.getElementById('pn-' + t);
+        panel.classList.add('on');
+        panel.querySelectorAll('.rv').forEach(el => {
+          el.classList.remove('in');
+          requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('in')));
+        });
+      });
+    });
+
+    /* ── Contact form ── */
+    document.getElementById('cform').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('fsub');
+      btn.textContent = 'Message envoyé ✓';
+      btn.classList.add('sent');
+      setTimeout(() => {
+        btn.textContent = 'Envoyer le message';
+        btn.classList.remove('sent');
+        this.reset();
+      }, 3500);
+    });
+
+    /* ── Smooth scroll ── */
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const tgt = document.querySelector(a.getAttribute('href'));
+        if (tgt) { e.preventDefault(); tgt.scrollIntoView({ behavior:'smooth', block:'start' }); }
+      });
+    });
+
+    /* ── Hero parallax ── */
+    const heroContent = document.querySelector('.hero-left');
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (y < window.innerHeight && heroContent) {
+        heroContent.style.transform = `translateY(${y * .28}px)`;
+        heroContent.style.opacity   = String(1 - y / (window.innerHeight * .75));
+      }
+    }, { passive: true });
+  </script>
+</body>
+</html>

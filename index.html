@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mes Sites — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root{
+      --black:#0A0A0E;
+      --dark:#14141A;
+      --white:#F8F5F0;
+      --gold:#C9A84C;
+      --red:#B91414;
+      --gray:#6B6B80;
+      --border:rgba(255,255,255,.07);
+    }
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+    html{-webkit-font-smoothing:antialiased;}
+    body{font-family:'DM Sans',sans-serif;background:var(--black);color:var(--white);min-height:100vh;display:flex;flex-direction:column;}
+    a{text-decoration:none;color:inherit;}
+
+    header{
+      padding:48px 64px 0;
+      display:flex;align-items:flex-end;justify-content:space-between;
+      border-bottom:1px solid var(--border);
+      padding-bottom:36px;
+    }
+    .logo{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;letter-spacing:.04em;}
+    .logo em{font-style:italic;color:var(--gold);}
+    .header-sub{font-size:.72rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.3);}
+
+    main{flex:1;padding:80px 64px;}
+
+    .section-label{
+      font-size:.65rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;
+      color:rgba(255,255,255,.3);margin-bottom:48px;
+      display:flex;align-items:center;gap:16px;
+    }
+    .section-label::after{content:'';flex:1;height:1px;background:var(--border);}
+
+    .sites-grid{
+      display:grid;grid-template-columns:repeat(2,1fr);
+      gap:2px;
+    }
+
+    .site-card{
+      background:var(--dark);
+      border:1px solid var(--border);
+      padding:56px 52px;
+      position:relative;overflow:hidden;
+      display:flex;flex-direction:column;gap:0;
+      transition:border-color .4s,background .4s,transform .4s;
+      cursor:pointer;
+      text-decoration:none;
+      color:inherit;
+    }
+    .site-card::before{
+      content:'';position:absolute;bottom:0;left:0;
+      width:0;height:3px;
+      transition:width .55s cubic-bezier(.25,.46,.45,.94);
+    }
+    .site-card.gold::before{background:var(--gold);}
+    .site-card.red::before{background:var(--red);}
+    .site-card:hover::before{width:100%;}
+    .site-card:hover{background:#1a1a22;transform:translateY(-4px);border-color:rgba(255,255,255,.14);}
+
+    .sc-num{
+      font-family:'Playfair Display',serif;
+      font-size:6rem;font-weight:700;
+      line-height:1;
+      position:absolute;top:16px;right:20px;
+      transition:opacity .4s;
+    }
+    .site-card.gold .sc-num{color:rgba(201,168,76,.07);}
+    .site-card.red  .sc-num{color:rgba(185,20,20,.07);}
+    .site-card:hover.gold .sc-num{color:rgba(201,168,76,.13);}
+    .site-card:hover.red  .sc-num{color:rgba(185,20,20,.13);}
+
+    .sc-tag{
+      font-size:.62rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+      margin-bottom:18px;
+    }
+    .site-card.gold .sc-tag{color:var(--gold);}
+    .site-card.red  .sc-tag{color:var(--red);}
+
+    .sc-title{
+      font-family:'Playfair Display',serif;
+      font-size:2rem;font-weight:700;line-height:1.15;
+      color:var(--white);margin-bottom:6px;
+    }
+    .sc-sub{
+      font-size:.88rem;font-weight:300;
+      color:rgba(255,255,255,.4);letter-spacing:.03em;
+      margin-bottom:28px;
+    }
+    .sc-desc{
+      font-size:.9rem;font-weight:300;
+      color:rgba(255,255,255,.45);line-height:1.85;
+      flex:1;
+    }
+
+    .sc-footer{
+      display:flex;align-items:center;justify-content:space-between;
+      margin-top:40px;padding-top:28px;
+      border-top:1px solid rgba(255,255,255,.06);
+    }
+    .sc-stack{display:flex;gap:8px;flex-wrap:wrap;}
+    .sc-pill{
+      font-size:.6rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+      padding:4px 12px;border-radius:0;
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.08);
+      color:rgba(255,255,255,.4);
+    }
+    .sc-arrow{
+      width:36px;height:36px;border-radius:50%;
+      display:flex;align-items:center;justify-content:center;
+      border:1px solid rgba(255,255,255,.12);
+      transition:border-color .35s,background .35s,transform .35s;
+    }
+    .site-card:hover .sc-arrow{transform:rotate(-45deg);}
+    .site-card.gold:hover .sc-arrow{border-color:var(--gold);background:rgba(201,168,76,.1);}
+    .site-card.red:hover  .sc-arrow{border-color:var(--red);background:rgba(185,20,20,.1);}
+    .sc-arrow svg{width:14px;height:14px;stroke:rgba(255,255,255,.45);fill:none;stroke-width:2;stroke-linecap:round;}
+
+    footer{
+      padding:32px 64px;
+      border-top:1px solid var(--border);
+      display:flex;align-items:center;justify-content:space-between;
+    }
+    .ft-copy{font-size:.72rem;font-weight:300;color:rgba(255,255,255,.22);}
+    .ft-note{font-size:.72rem;font-weight:300;color:rgba(255,255,255,.22);}
+
+    @media(max-width:900px){
+      header,main,footer{padding-left:24px;padding-right:24px;}
+      .sites-grid{grid-template-columns:1fr;}
+      header{flex-direction:column;align-items:flex-start;gap:8px;}
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Mes <em>Projets</em> Web</div>
+    <div class="header-sub">Portfolio de sites — 2026</div>
+  </header>
+
+  <main>
+    <div class="section-label">Sites réalisés</div>
+
+    <div class="sites-grid">
+
+      <!-- Patrick Mistretta -->
+      <a href="./patrick-mistretta/" class="site-card gold">
+        <div class="sc-num">01</div>
+        <div class="sc-tag">Expert juridique · Académique</div>
+        <div class="sc-title">Patrick Mistretta</div>
+        <div class="sc-sub">Docteur en Droit — Expert en droit pénal &amp; médical</div>
+        <p class="sc-desc">
+          Site personnel pour Patrick Mistretta — spécialiste reconnu en droit pénal médical, droit pénal et droit médical. Auteur de l'ouvrage <em>Droit Pénal Médical</em> (LGDJ). Design marine &amp; or, sobre et élégant.
+        </p>
+        <div class="sc-footer">
+          <div class="sc-stack">
+            <span class="sc-pill">HTML</span>
+            <span class="sc-pill">CSS</span>
+            <span class="sc-pill">JS</span>
+            <span class="sc-pill">Animations</span>
+          </div>
+          <div class="sc-arrow">
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+        </div>
+      </a>
+
+      <!-- Cabinet Avocat -->
+      <a href="./cabinet-avocat/" class="site-card red">
+        <div class="sc-num">02</div>
+        <div class="sc-tag">Cabinet d'avocats · Template</div>
+        <div class="sc-title">Lefèvre &amp; Associés</div>
+        <div class="sc-sub">Cabinet d'avocats Paris — Template réutilisable</div>
+        <p class="sc-desc">
+          Template premium pour cabinet d'avocats — droit des affaires, pénal, immobilier, famille. Design noir &amp; rouge, contemporain et percutant. Sections équipe, chiffres, processus, contact.
+        </p>
+        <div class="sc-footer">
+          <div class="sc-stack">
+            <span class="sc-pill">HTML</span>
+            <span class="sc-pill">CSS</span>
+            <span class="sc-pill">JS</span>
+            <span class="sc-pill">Template</span>
+          </div>
+          <div class="sc-arrow">
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="ft-copy">© 2026 — Tous droits réservés</div>
+    <div class="ft-note">2 projets · HTML / CSS / JS pur</div>
+  </footer>
+
+</body>
+</html>
